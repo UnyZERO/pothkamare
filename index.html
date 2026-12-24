@@ -19,10 +19,10 @@ button[aria-pressed=true]{background:var(--brass)}
 button:active{transform:translateY(3px);box-shadow:0 1px 0 #0008}
 #card{right:22px;top:40%;width:220px;padding:14px 18px;font-size:20px;display:none}
 #card b{display:block;font-size:26px}
-#badge{position:fixed;width:min(900px,92vw);max-height:90vh;padding:28px;box-sizing:border-box;border:4px solid var(--ink);border-radius:10px;background:#d9be89;color:var(--ink);box-shadow:inset 0 0 0 3px var(--brass),inset 0 0 90px #8a5a2066,0 14px 0 #0008}
-#badge[open]{display:flex;gap:28px;align-items:center}#badge::backdrop{background:#0a0502c4}
-#b3{flex:0 0 44%;aspect-ratio:1}#bt{flex:1;font:500 17px/1.65 'Abhaya Libre',serif;padding-right:20px}#bt h2{margin:0 0 4px;font:800 28px 'Gemunu Libre',sans-serif;border-bottom:3px double #8a5a20}
-#bx{position:absolute;right:12px;top:12px;padding:2px 12px}
+#badge{position:fixed;width:min(940px,92vw);max-height:90vh;padding:28px;box-sizing:border-box;border:0;background:none;box-shadow:none;color:#f1ddb8;overflow:visible}
+#badge[open]{display:flex;gap:36px;align-items:center}#badge::backdrop{background:#0a0502d9}#badge:focus{outline:0}
+#b3{flex:0 0 44%;aspect-ratio:1}#bt{flex:1;font:500 17px/1.8 'Noto Serif Sinhala',serif;text-shadow:0 2px 3px #000}#bt h2{margin:0 0 4px;font:800 28px 'Gemunu Libre',sans-serif;border-bottom:3px double #8a5a20}
+#badge #bx{position:absolute;right:0;top:-18px;padding:8px;background:none;border:0;box-shadow:none;color:#b97a3e;line-height:0;cursor:pointer}#badge #bx:hover{color:#e0a45c}
 </style>
 </head>
 <body>
@@ -135,19 +135,19 @@ const pin=new THREE.Group();pin.position.set(-1.1,1.52,.8);pin.rotation.order='Y
 const pinB=makeBadge(.02);pinB.scale.setScalar(1.12);pinB.position.y=.475;pin.add(pinB);
 {const s=.36,v=.045,a=s/2-v,r=.05,q=new THREE.Shape();q.moveTo(-a+r,-a);q.lineTo(a-r,-a);q.quadraticCurveTo(a,-a,a,-a+r);q.lineTo(a,a-r);q.quadraticCurveTo(a,a,a-r,a);q.lineTo(-a+r,a);q.quadraticCurveTo(-a,a,-a,a-r);q.lineTo(-a,-a+r);q.quadraticCurveTo(-a,-a,-a+r,-a);
 const g=new THREE.ExtrudeGeometry(q,{depth:s-2*v,bevelEnabled:true,bevelSize:v,bevelThickness:v,bevelSegments:4,curveSegments:8});g.translate(0,0,-(s/2-v));
-const die=new THREE.Group();die.position.set(-.73,1.52+s/2,.43);die.rotation.y=.42;S.add(die);add(g,woodM,0,0,0,die);
+const die=new THREE.Group();die.position.set(-.73,1.52+s/2,.26);die.rotation.y=.42;S.add(die);add(g,woodM,0,0,0,die);
 const dot=(x,y,z,rx,ry)=>{const o=add(new THREE.CircleGeometry(.03,20),darkM,x,y,z,die);o.rotation.set(rx,ry,0);o.castShadow=false},e=s/2+.002;
 [[-.08,.08],[0,0],[.08,-.08]].forEach(([x,y])=>dot(x,y,e,0,0));[[-.07,-.07],[.07,.07]].forEach(([y,z])=>dot(e,y,z,0,Math.PI/2));dot(0,e,0,-Math.PI/2,0)}
 let pinOver=false;
-document.body.insertAdjacentHTML('beforeend',`<dialog id="badge" aria-label="වෙබ් අඩවියේ ලෝගෝව"><button id="bx" aria-label="වහන්න">✕</button><div id="b3"></div><div id="bt"><h2>වෙබ්සයිට් එකේ ලෝගෝ එක</h2><p><b>මගේ පුංචි පොත් කාමරේ</b></p><p><b>බකමූණා:</b> රෑ ඇහැරිලා ඉගෙන ගන්න කෙනෙක්ගේ යාළුවා. පස්සෙ පොත් හොයලා ගේන්නෙත් එයා.</p><p><b>පොත:</b> විද්‍යා විෂයයන් තුනේ සටහන් සහ ප්‍රශ්න.</p><p><b>ඉටිපන්දම:</b> නිස්කලංක cottagecore කාමරේක උණුසුම් එළිය.</p></div></dialog>`);
+document.body.insertAdjacentHTML('beforeend',`<dialog id="badge" tabindex="-1" aria-label="වෙබ් අඩවියේ ලෝගෝව"><button id="bx" aria-label="වහන්න"><svg width="30" height="30" viewBox="0 0 30 30" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M6 6L24 24M24 6L6 24"/></svg></button><div id="b3"></div><div id="bt"><h2>වෙබ්සයිට් එකේ ලෝගෝ එක</h2><p><b>මගේ පුංචි පොත් කාමරේ</b></p><p><b>බකමූණා:</b> රෑ ඇහැරිලා ඉගෙන ගන්න කෙනෙක්ගේ යාළුවා. පස්සෙ පොත් හොයලා ගේන්නෙත් එයා.</p><p><b>පොත:</b> විද්‍යා විෂයයන් තුනේ සටහන් සහ ප්‍රශ්න.</p><p><b>ඉටිපන්දම:</b> නිස්කලංක cottagecore කාමරේක උණුසුම් එළිය.</p></div></dialog>`);
 const bd=document.getElementById('badge');let view;
-function openBadge(){if(bd.open)return;pin.visible=false;bd.showModal();
+function openBadge(){if(bd.open)return;pin.visible=false;bd.showModal();bd.focus();
 if(!view){const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,20);cam.position.z=1.9;
 const big=makeBadge(.3);sc.add(big,new THREE.HemisphereLight(0xfff0d0,0x3a1b0b,.85));const l=new THREE.DirectionalLight(0xffc870,.8);l.position.set(2,2,3);sc.add(l);document.getElementById('b3').append(r.domElement);view={r,sc,cam,big}}
 const z=document.getElementById('b3').clientWidth;view.r.setSize(z,z);
-view.r.setAnimationLoop(t=>{const m=matchMedia('(prefers-reduced-motion: reduce)').matches;view.big.rotation.y=m?.3:Math.sin(t/900)*.45;view.big.rotation.x=m?0:Math.sin(t/1400)*.1;view.r.render(view.sc,view.cam)})}
+view.r.setAnimationLoop(t=>{const m=matchMedia('(prefers-reduced-motion: reduce)').matches;view.big.rotation.y=m?.3:Math.sin(t/2200)*.45;view.big.rotation.x=m?0:Math.sin(t/3200)*.1;view.r.render(view.sc,view.cam)})}
 bd.addEventListener('close',()=>{pin.visible=true;if(view)view.r.setAnimationLoop(null)});
-bd.onclick=e=>{const r=bd.getBoundingClientRect();if(e.target.id==='bx'||(e.target===bd&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)))bd.close()};
+bd.onclick=e=>{const r=bd.getBoundingClientRect();if(e.target.closest('#bx')||(e.target===bd&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)))bd.close()};
 // රසායන බෝතල්
 [[4.75,0x5a9a62],[5.45,0xa65a3c]].forEach(([x,c],i)=>{const y=-3.04,z=.35;add(new THREE.SphereGeometry(.27,24,16),glass,x,y+.28,z);add(new THREE.SphereGeometry(.22,24,12,0,7,1.6,1.6),mat({color:c,transparent:true,opacity:.85}),x,y+.28,z);cyl(.08,.08,.4+i*.14,glass,x,y+.68+i*.07,z);cyl(.095,.095,.09,darkM,x,y+.92+i*.14,z)});
 // වැලි ඔරලෝසුව
@@ -519,7 +519,7 @@ b.style.display='none';window.toggleSound=()=>{b.onclick();return on};
 <p>මේ දෙකම ඔයා කැමති නම් විතරයි. අවසර නොදී වුනත් පොත් පාවිච්චි කරන්න පුලුවන්.</p>
 <article><h4>Google ගිණුමෙන් login</h4>
 <p><b>ඉල්ලන හේතුව:</b> පොත් කාමරේ ඔයාව හඳුනාගන්න.<br><b>සිද්ද වෙන දේ:</b> ඔයාගෙ නම, email එක සහ profile පින්තූරය මේ website එකේ Firebase project එකට ලැබෙනවා. Password එක ලැබෙන්නෙ නෑ.<br><b>වාසිය:</b> Drive save එකට මුල් පියවර.</p>
-<button id="in">Google එකෙන් login වෙන්න</button><small id="e1" role="status"></small><div id="pf" hidden><span id="ph"><b></b><img alt="profile පින්තූරය" referrerpolicy="no-referrer"></span><div><input id="nm" aria-label="ඔයාගෙ නම (වෙනස් කරන්න පුලුවන්)" title="නම වෙනස් කරන්න click කරන්න" maxlength="40" spellcheck="false"><span id="ld"></span></div></div></article>
+<button id="in">Google එකෙන් login වෙන්න</button><small id="e1" role="status"></small><div id="pf" hidden><span id="ph"><b></b><img alt="profile පින්තූරය" referrerpolicy="no-referrer"></span><div><input id="nm" aria-label="ඔයාගෙ නම (වෙනස් කරන්න පුලුවන්)" title="නම වෙනස් කරන්න click කරන්න" maxlength="40" spellcheck="false"><span id="lr"><span id="ld"></span><button id="cam" title="පින්තූරයක් දාන්න" aria-label="පින්තූරයක් දාන්න"><svg width="18" height="18" viewBox="0 0 24 24" fill="#3a1e0c"><path fill-rule="evenodd" d="M8 4h8l1.5 3H21a1 1 0 011 1v11a1 1 0 01-1 1H3a1 1 0 01-1-1V8a1 1 0 011-1h3.500zM12 9.500a4 4 0 100 8 4 4 0 000-8z"/></svg></button><input id="pick" type="file" accept="image/*" hidden></span></div></div></article>
 <article><h4>Google Drive</h4>
 <p><b>ඉල්ලන හේතුව:</b> සටහන් ඔයාගෙම Drive එකේ save කරන්න.<br><b>සිද්ද වෙන දේ:</b> මේ පොත් කාමරේට ඔයාගෙ Drive එකේ අලුත් file හදලා සටහන් ඒවායේ save කරන්න පුලුවන් වෙනවා. ඔයාගෙ Drive එකේ දැනට තියෙන අනිත් පින්තූර, documents වගේ ඒවා මේකට පේන්නෙත් නෑ, වෙනස් කරන්න බෑ. ඔයාම තෝරලා දෙන file එකක් විතරක් අරින්න පුලුවන්.<br><b>වාසිය:</b> browser data මැකුවත් සටහන් බේරගන්න. <b>Auto-save තාම හදමින් තියෙන්නෙ.</b></p>
 <button id="dr">Drive අවසරය දෙන්න</button><small id="e2" role="status"></small></article>
@@ -557,12 +557,12 @@ else if(b.id==='cp'){const c=document.getElementById('cr');(navigator.clipboard?
 <style>.si{font:500 17px/1.65 'Abhaya Libre',serif;max-width:760px;margin:0 auto}.si h3{font-size:21px}.si h4{margin:0;font:700 19px 'Gemunu Libre',sans-serif}.si article{border:2px solid #7a4f1f;border-radius:4px;padding:12px 18px;margin:0 0 14px;background:#e3ca96}.si article p{margin:6px 0 10px}#pf{display:flex;gap:14px;margin-top:14px}#pf[hidden]{display:none}
 #ph{position:relative;flex:none;width:68px;height:68px;box-sizing:border-box;border:3px solid #43230f;border-radius:10px;overflow:hidden;background:#b98d4e;box-shadow:0 3px 0 #43230f66;display:grid;place-items:center}
 #ph b{font:800 30px 'Gemunu Libre',sans-serif}#ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#ph img{filter:sepia(.55) saturate(.7) brightness(.82) contrast(1.06)}
-#ph::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:7px;box-shadow:inset 0 0 0 1px #c89a48aa,inset 0 0 16px 4px #2b1205b3;mix-blend-mode:multiply;background:radial-gradient(circle at 45% 35%,#ffe2a833,#0000 55%),repeating-linear-gradient(4deg,#6b37162e 0 2px,#0000 2px 6px),linear-gradient(160deg,#c8914a59,#5c2d1173)}
+#ph img{filter:sepia(.25) saturate(.9) brightness(.96) contrast(1.05)}
+#ph::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:7px;box-shadow:inset 0 0 0 1px #c89a48aa,inset 0 0 10px 1px #2b120566;mix-blend-mode:multiply;background:radial-gradient(circle at 45% 35%,#ffe2a833,#0000 55%),repeating-linear-gradient(4deg,#6b371614 0 2px,#0000 2px 6px),linear-gradient(160deg,#c8914a26,#5c2d1133)}
 #pf>div{height:68px;min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}
 #nm{width:100%;max-width:360px;padding:0;border:0;border-bottom:2px dashed transparent;background:none;color:var(--ink);font:700 22px/1.4 'Gemunu Libre',sans-serif}
 #nm:hover,#nm:focus{border-bottom-color:#7a4f1f;outline:0}
-#ld{font-size:15px;line-height:1.3}
+#ld{font-size:15px;line-height:1.3}#lr{display:flex;align-items:center;gap:8px}#set #cam{padding:1px 3px;background:none;border:0;box-shadow:none;line-height:0;cursor:pointer}
 .si small{display:block;margin-top:8px;font-size:14px;color:#7a210f}</style>
 <script>
 (()=>{
@@ -573,9 +573,16 @@ let A,auth,user=null;
 const say=(t,id='e1')=>{$('e1').textContent=$('e2').textContent='';$(id).textContent=t};
 const mask=e=>{const[n,d]=String(e||'').split('@');return(n.length>3?n.slice(0,2)+'*'.repeat(n.length-3)+n.slice(-1):n.slice(0,1)+'**')+(d?'@'+d:'')};
 const key=()=>'potname:'+user.uid;
+const pkey=()=>'potphoto:'+user.uid;
+$('cam').onclick=()=>$('pick').click();
+$('pick').onchange=()=>{const file=$('pick').files[0],uid=user&&user.uid;$('pick').value='';if(!file||!uid)return;const im=new Image(),u=URL.createObjectURL(file);
+im.onload=()=>{const c=document.createElement('canvas'),z=Math.min(im.width,im.height);c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#e3ca96';g.fillRect(0,0,256,256);g.drawImage(im,(im.width-z)/2,(im.height-z)/2,z,z,0,0,256,256);URL.revokeObjectURL(u);
+try{localStorage.setItem('potphoto:'+uid,c.toDataURL('image/jpeg',.85));say('පින්තූරය save වුනා.')}catch(e){say('පින්තූරය save කරන්න ඉඩ මදි.')}card()};
+im.onerror=()=>{URL.revokeObjectURL(u);say('මේ file එක පින්තූරයක් විදිහට කියවන්න බැරි වුනා.')};im.src=u};
 const card=()=>{$('pf').hidden=!user;if(!user)return;let n;try{n=localStorage.getItem(key())}catch(e){}
 $('nm').value=n||user.displayName||'නමක් නෑ';$('ph').firstChild.textContent=$('nm').value.charAt(0);
-const i=$('ph').lastChild;i.hidden=!user.photoURL;i.onerror=()=>i.hidden=true;if(user.photoURL)i.src=user.photoURL;
+let own;try{own=localStorage.getItem(pkey())}catch(e){}
+const i=$('ph').lastChild,src=own||user.photoURL;i.hidden=!src;i.onerror=()=>i.hidden=true;if(src)i.src=src;
 const t=new Date(user.metadata.lastSignInTime);$('ld').textContent='login date: '+t.toLocaleDateString('en-CA')};
 $('nm').onchange=()=>{if(!user)return;const v=$('nm').value.trim();try{v?localStorage.setItem(key(),v):localStorage.removeItem(key())}catch(e){}card()};
 $('nm').onkeydown=e=>{if(e.key==='Enter')$('nm').blur()};
