@@ -4,4 +4,4 @@
 
 - "Potted Plant" by laanita, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), resized. https://sketchfab.com/3d-models/potted-plant-83986836419445edb3e507b9eb0c786b
 - Three.js r128 and GLTFLoader, © 2010-2021 three.js authors, MIT License. https://github.com/mrdoob/three.js
-- Pixelify Sans (Stefie Justprince); Gemunu Libre, Abhaya Libre (Mooniak); Noto Sans Sinhala, Noto Serif Sinhala (Noto project). SIL Open Font License 1.1.
+- Gemunu Libre, Abhaya Libre (Mooniak); Noto Sans Sinhala, Noto Serif Sinhala (Noto project). SIL Open Font License 1.1.
