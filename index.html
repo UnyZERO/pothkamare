@@ -489,11 +489,10 @@ b.style.display='none';window.toggleSound=()=>{b.onclick();return on};
 <p>මේ දෙකම ඔයා කැමති නම් විතරයි. අවසර නොදී වුනත් පොත් පාවිච්චි කරන්න පුලුවන්.</p>
 <article><h4>Google ගිණුමෙන් login</h4>
 <p><b>ඉල්ලන හේතුව:</b> පොත් කාමරේ ඔයාව හඳුනාගන්න.<br><b>සිද්ද වෙන දේ:</b> ඔයාගෙ නම, email එක සහ profile පින්තූරය මේ website එකේ Firebase project එකට ලැබෙනවා. Password එක ලැබෙන්නෙ නෑ.<br><b>වාසිය:</b> Drive save එකට මුල් පියවර.</p>
-<button id="in">Google එකෙන් login වෙන්න</button></article>
+<button id="in">Google එකෙන් login වෙන්න</button><small id="e1" role="status"></small><div id="pf" hidden><span id="ph"><b></b><img alt="profile පින්තූරය" referrerpolicy="no-referrer"></span><div><input id="nm" aria-label="ඔයාගෙ නම (වෙනස් කරන්න පුලුවන්)" title="නම වෙනස් කරන්න click කරන්න" maxlength="40" spellcheck="false"><span id="ld"></span></div></div></article>
 <article><h4>Google Drive</h4>
-<p><b>ඉල්ලන හේතුව:</b> සටහන් ඔයාගෙම Drive එකේ save කරන්න.<br><b>සිද්ද වෙන දේ:</b> මේ app එක හදන files, සහ ඔයා මේකෙන් තෝරලා අරින files විතරක් පාවිච්චි කරන්න පුලුවන් අවසරයක් (drive.file).<br><b>වාසිය:</b> browser data මැකුවත් සටහන් බේරගන්න. <b>Auto-save තාම හදමින් තියෙන්නෙ.</b></p>
-<button id="dr">Drive අවසරය දෙන්න</button></article>
-<p id="st" role="status"></p>
+<p><b>ඉල්ලන හේතුව:</b> සටහන් ඔයාගෙම Drive එකේ save කරන්න.<br><b>සිද්ද වෙන දේ:</b> මේ පොත් කාමරේට ඔයාගෙ Drive එකේ අලුත් file හදලා සටහන් ඒවායේ save කරන්න පුලුවන් වෙනවා. ඔයාගෙ Drive එකේ දැනට තියෙන අනිත් පින්තූර, documents වගේ ඒවා මේකට පේන්නෙත් නෑ, වෙනස් කරන්න බෑ. ඔයාම තෝරලා දෙන file එකක් විතරක් අරින්න පුලුවන්.<br><b>වාසිය:</b> browser data මැකුවත් සටහන් බේරගන්න. <b>Auto-save තාම හදමින් තියෙන්නෙ.</b></p>
+<button id="dr">Drive අවසරය දෙන්න</button><small id="e2" role="status"></small></article>
 <p>දත්ත ආරක්ෂා වෙන විදිහ දැනගන්න <button class="go" data-go="sc">Security</button> කොටස බලන්න.</p>
 </section>
 <section id="sc" class="si" hidden>
@@ -525,19 +524,34 @@ else if(b.id==='cp'){const c=document.getElementById('cr');(navigator.clipboard?
 </script>
 <button id="kbset" onclick="openSettings()">සැකසුම්</button>
 <style>#kbset{position:fixed;left:10px;top:10px;z-index:26;opacity:0;pointer-events:none}#kbset:focus-visible{opacity:1}</style>
-<style>.si{font:500 17px/1.65 'Abhaya Libre',serif;max-width:760px;margin:0 auto}.si h3{font-size:21px}.si h4{margin:0;font:700 19px 'Gemunu Libre',sans-serif}.si article{border:2px solid #7a4f1f;border-radius:4px;padding:12px 18px;margin:0 0 14px;background:#e3ca96}.si article p{margin:6px 0 10px}</style>
+<style>.si{font:500 17px/1.65 'Abhaya Libre',serif;max-width:760px;margin:0 auto}.si h3{font-size:21px}.si h4{margin:0;font:700 19px 'Gemunu Libre',sans-serif}.si article{border:2px solid #7a4f1f;border-radius:4px;padding:12px 18px;margin:0 0 14px;background:#e3ca96}.si article p{margin:6px 0 10px}#pf{display:flex;gap:14px;margin-top:14px}#pf[hidden]{display:none}
+#ph{position:relative;flex:none;width:68px;height:68px;box-sizing:border-box;border:3px solid #43230f;border-radius:10px;overflow:hidden;background:#b98d4e;box-shadow:0 3px 0 #43230f66;display:grid;place-items:center}
+#ph b{font:800 30px 'Gemunu Libre',sans-serif}#ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pf>div{height:68px;min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}
+#nm{width:100%;max-width:360px;padding:0;border:0;border-bottom:2px dashed transparent;background:none;color:var(--ink);font:700 22px/1.4 'Gemunu Libre',sans-serif}
+#nm:hover,#nm:focus{border-bottom-color:#7a4f1f;outline:0}
+#ld{font-size:15px;line-height:1.3}
+.si small{display:block;margin-top:8px;font-size:14px;color:#7a210f}</style>
 <script>
 (()=>{
 // Firebase console එකෙන් ගන්න firebaseConfig එක මෙතනට
 const CONFIG={apiKey:"AIzaSyDZW8EyxNgee33Tkyxb-eNCP9G2C2nCtOw",authDomain:"pothkamare-b37db.firebaseapp.com",projectId:"pothkamare-b37db",appId:"1:334748988956:web:b8903ac29725a9d18d51d9"};
 const $=i=>document.getElementById(i),base='https://www.gstatic.com/firebasejs/13.4.0/';
 let A,auth,user=null;
-const say=t=>$('st').textContent=t;
-const show=()=>{$('in').textContent=user?'Logout ('+user.email+')':'Google එකෙන් login වෙන්න';$('in').disabled=$('dr').disabled=!auth};
+const say=(t,id='e1')=>{$('e1').textContent=$('e2').textContent='';$(id).textContent=t};
+const mask=e=>{const[n,d]=String(e||'').split('@');return(n.length>3?n.slice(0,2)+'*'.repeat(n.length-3)+n.slice(-1):n.slice(0,1)+'**')+(d?'@'+d:'')};
+const key=()=>'potname:'+user.uid;
+const card=()=>{$('pf').hidden=!user;if(!user)return;let n;try{n=localStorage.getItem(key())}catch(e){}
+$('nm').value=n||user.displayName||'නමක් නෑ';$('ph').firstChild.textContent=$('nm').value.charAt(0);
+const i=$('ph').lastChild;i.hidden=!user.photoURL;i.onerror=()=>i.hidden=true;if(user.photoURL)i.src=user.photoURL;
+const t=new Date(user.metadata.lastSignInTime);$('ld').textContent='login date: '+t.toLocaleDateString('en-CA')};
+$('nm').onchange=()=>{if(!user)return;const v=$('nm').value.trim();try{v?localStorage.setItem(key(),v):localStorage.removeItem(key())}catch(e){}card()};
+$('nm').onkeydown=e=>{if(e.key==='Enter')$('nm').blur()};
+const show=()=>{card();$('in').textContent=user?'Logout ('+mask(user.email)+')':'Google එකෙන් login වෙන්න';$('in').disabled=$('dr').disabled=!auth};
 if(!CONFIG){$('in').disabled=$('dr').disabled=true;say('Login තාම සම්බන්ධ කරලා නෑ.');return}
 show();
 Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js')]).then(([app,m])=>{A=m;auth=m.getAuth(app.initializeApp(CONFIG));m.onAuthStateChanged(auth,u=>{user=u;show()})}).catch(()=>say('Login කොටස load වුනේ නෑ. Internet එක බලලා page එක refresh කරන්න.'));
-const signIn=drive=>{const p=new A.GoogleAuthProvider();if(drive)p.addScope('https://www.googleapis.com/auth/drive.file');A.signInWithPopup(auth,p).then(r=>{const ok=drive&&A.GoogleAuthProvider.credentialFromResult(r).accessToken;say(ok?'Login වුනා. Drive ඉල්ලීම සම්පූර්ණයි.':'Login වුනා.')}).catch(()=>say('සම්පූර්ණ වුනේ නෑ. ආයෙ උත්සාහ කරන්න.'))};
+const signIn=drive=>{const p=new A.GoogleAuthProvider(),id=drive?'e2':'e1';if(drive)p.addScope('https://www.googleapis.com/auth/drive.file');say('',id);A.signInWithPopup(auth,p).then(r=>{const ok=drive&&A.GoogleAuthProvider.credentialFromResult(r).accessToken;say(ok?'Drive අවසරය ලැබුනා.':'Login වුනා.',id)}).catch(e=>say('සම්පූර්ණ වුනේ නෑ. ආයෙ උත්සාහ කරන්න. ('+(e.code||'error')+')',id))};
 $('in').onclick=()=>user?A.signOut(auth).then(()=>say('Logout වුනා.')):signIn(false);
 $('dr').onclick=()=>signIn(true);
 })();
