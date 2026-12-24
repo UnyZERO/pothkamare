@@ -81,7 +81,9 @@ row(-6,-3.3,-1.28);row(4.35,6.1,-1.28);
 row(-6,-1.6,1.52);row(1.2,6.1,1.52);
 row(-2.7,2.1,-4.08);
 // අච්චු පොත් ගොඩ, බඳුන, ඉටිපන්දම
-[0,1,2].forEach(i=>box(1.9-i*.2,.34,1.4,mat({color:cols[i+3]}),5.15,-3.9+i*.35,0).rotation.y=(rnd()-.5)*.35);
+['Laboratory Notes','කාබනික රසායනය','Chemistry'].forEach((n,i)=>{const w=1.9-i*.2,col=cols[i+3],b=new THREE.Group();b.position.set(5.15,-3.9+i*.35,0);b.rotation.y=(rnd()-.5)*.35;S.add(b);
+const cv=mat({color:col});[-.14,.14].forEach(y=>box(w,.06,1.4,cv,0,y,0,b));box(w-.12,.22,1.3,mat({color:0xe8d6ae}),0,0,-.02,b);
+const t=tex(512,96,g=>{g.fillStyle=col;g.fillRect(0,0,512,96);g.fillStyle='#c8a25a';[14,78].forEach(y=>g.fillRect(0,y,512,4));g.textAlign='center';g.textBaseline='middle';g.font="700 40px 'Gemunu Libre',sans-serif";g.fillText(n,256,50)});box(w,.34,.07,mat({map:t}),0,0,.68,b)});
 const leaf=mat({color:0x5d7a3a,flatShading:true});
 const pots=[],potBoxes=[];
 function pot(x,y){const g=new THREE.Group();g.position.set(x,y,.3);S.add(g);const old=new THREE.Group();old.visible=false;g.add(old);
@@ -148,8 +150,15 @@ const z=document.getElementById('b3').clientWidth;view.r.setSize(z,z);
 view.r.setAnimationLoop(t=>{const m=matchMedia('(prefers-reduced-motion: reduce)').matches;view.big.rotation.y=m?.3:Math.sin(t/2200)*.45;view.big.rotation.x=m?0:Math.sin(t/3200)*.1;view.r.render(view.sc,view.cam)})}
 bd.addEventListener('close',()=>{pin.visible=true;if(view)view.r.setAnimationLoop(null)});
 bd.onclick=e=>{const r=bd.getBoundingClientRect();if(e.target.closest('#bx')||(e.target===bd&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)))bd.close()};
-// රසායන බෝතල්
-[[4.75,0x5a9a62],[5.45,0xa65a3c]].forEach(([x,c],i)=>{const y=-3.04,z=.35;add(new THREE.SphereGeometry(.27,24,16),glass,x,y+.28,z);add(new THREE.SphereGeometry(.22,24,12,0,7,1.6,1.6),mat({color:c,transparent:true,opacity:.85}),x,y+.28,z);cyl(.08,.08,.4+i*.14,glass,x,y+.68+i*.07,z);cyl(.095,.095,.09,darkM,x,y+.92+i*.14,z)});
+// රසායන බෝතල්: ඇත්ත ද්‍රාවණ පාටවල්
+const flasks=[],clear=mat({color:0xcfe4df,transparent:true,opacity:.22,roughness:.05,metalness:.2,depthWrite:false});
+[[4.78,0x1f78d1,1.15,'CuSO₄ ද්‍රාවණය','Copper(II) sulfate. නිල් පාට එන්නෙ [Cu(H₂O)₆]²⁺ අයන නිසා. Biuret පරීක්ෂාවෙදි පාවිච්චි වෙනවා. ගිලීම හෝ ඇස් වලට යෑම හානිකරයි.'],
+[5.48,0x7d1678,1.9,'KMnO₄ ද්‍රාවණය','Potassium permanganate. දම් පාට MnO₄⁻ අයනයේ. ප්‍රබල ඔක්සිකාරකයක්, redox titration වලට ගන්නවා. සම සහ ඇඳුම් පැල්ලම් කරනවා.']].forEach(([x,c,top,name,info],i)=>{
+const y=-2.74,z=.5,r=.245,liq=mat({color:c,roughness:.15,emissive:c,emissiveIntensity:.18});
+add(new THREE.SphereGeometry(r,32,16,0,Math.PI*2,top,Math.PI-top),liq,x,y,z);
+add(new THREE.CircleGeometry(r*Math.sin(top),32),liq,x,y+r*Math.cos(top),z).rotation.x=-Math.PI/2;
+const o=add(new THREE.SphereGeometry(.27,32,20),clear,x,y,z);o.castShadow=false;o.userData={name,info};flasks.push(o);
+cyl(.08,.08,.4+i*.14,clear,x,y+.4+i*.07,z).castShadow=false;cyl(.095,.095,.09,darkM,x,y+.64+i*.14,z)});
 // වැලි ඔරලෝසුව
 [0,1.05].forEach(h=>cyl(.32,.32,.09,brass,2.55,-4.035+h,.5));[-.24,.24].forEach(d=>cyl(.022,.022,1,brass,2.55+d,-3.51,.5));
 cyl(.22,.03,.48,glass,2.55,-3.25,.5);cyl(.03,.22,.48,glass,2.55,-3.76,.5);cyl(.02,.17,.2,mat({color:0xd8b26a}),2.55,-3.9,.5);
@@ -182,8 +191,9 @@ const lamp=new THREE.PointLight(0xffbd45,.8,18,2);lamp.position.set(7,2,4);S.add
 let ac;function thud(){try{ac=ac||new AudioContext();const n=ac.sampleRate*.16,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);const s=ac.createBufferSource(),f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=700;s.buffer=b;s.connect(f).connect(ac.destination);s.start()}catch(e){}}
 const ray=new THREE.Raycaster(),m=new THREE.Vector2(),look={x:0,y:0};let hover,picked;
 function hit(e){m.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);ray.setFromCamera(m,C);const h=ray.intersectObjects(books)[0];return h&&h.object}
-addEventListener('pointermove',e=>{look.x=e.clientX/innerWidth-.5;look.y=e.clientY/innerHeight-.5;hover=hit(e);const ph=ray.intersectObjects(potBoxes)[0];pots.forEach(g=>{const over=!!ph&&ph.object.userData.g===g;if(over&&!g.userData.over){g.userData.amp=.09;g.userData.t0=performance.now()}g.userData.over=over});gearOver=ray.intersectObjects([gearHit,gearTag]).length>0;pinOver=ray.intersectObject(pin,true).length>0;R.domElement.style.cursor=pinOver||gearOver||hover||ray.intersectObject(plate).length?'pointer':'default'});
+addEventListener('pointermove',e=>{look.x=e.clientX/innerWidth-.5;look.y=e.clientY/innerHeight-.5;hover=hit(e);const ph=ray.intersectObjects(potBoxes)[0];pots.forEach(g=>{const over=!!ph&&ph.object.userData.g===g;if(over&&!g.userData.over){g.userData.amp=.09;g.userData.t0=performance.now()}g.userData.over=over});gearOver=ray.intersectObjects([gearHit,gearTag]).length>0;pinOver=ray.intersectObject(pin,true).length>0;R.domElement.style.cursor=ray.intersectObjects(flasks).length||pinOver||gearOver||hover||ray.intersectObject(plate).length?'pointer':'default'});
 R.domElement.addEventListener('click',e=>{const o=hit(e),n=o&&o.userData.name;if(ray.intersectObject(pin,true).length){openBadge();return}
+const fl=ray.intersectObjects(flasks)[0];if(fl){picked=null;card.innerHTML='<b>'+fl.object.userData.name+'</b><span style="display:block;font-size:15px;line-height:1.6">'+fl.object.userData.info+'</span>';card.style.display='block';return}
 if(ray.intersectObjects([gearHit,gearTag]).length){useGear();return}
 if(ray.intersectObject(plate).length){if(window.toggleSound){musicOn=window.toggleSound();drawPlate()}return}
 if(n&&o===picked){card.style.display='none';picked=null;openBook(n);return}
@@ -214,6 +224,10 @@ background:#2a1408}
 .pg span{position:absolute;bottom:8px;width:100%;text-align:center;color:#5a3d22;pointer-events:none}
 .pg svg{position:absolute;top:14px;width:46px;height:40px;cursor:pointer;fill:none;stroke:#4a2d16;stroke-width:3;stroke-linecap:round;opacity:.7;transition:transform .15s,opacity .15s}
 .pg svg:hover{opacity:1;transform:scale(1.18) rotate(-4deg)}
+.pg svg:focus{outline:none}.pg svg:focus-visible{stroke:#a8501c;opacity:1}
+.pg svg path{animation:nudge 1.6s ease-in-out infinite}.pg:first-child svg path{animation-name:nudgeL}
+@keyframes nudge{50%{transform:translateX(4px)}}@keyframes nudgeL{50%{transform:translateX(-4px)}}
+@media (prefers-reduced-motion:reduce){.pg svg path{animation:none}}
 #gut{position:absolute;top:12px;bottom:22px;left:50%;width:70px;margin-left:-35px;pointer-events:none;background:linear-gradient(90deg,transparent,#5a381522 25%,#3d220c88 48%,#1d0e04cc 50%,#fff6 54%,#5a381522 75%,transparent)}
 #gut::after{content:'';position:absolute;left:34px;top:5%;bottom:5%;border-left:2px dashed #d9bf85}
 #side{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;gap:10px;width:140px}
@@ -271,11 +285,12 @@ let data={};try{data=JSON.parse(localStorage.getItem('potkamare'))||{}}catch(e){
 let name='',at=0,size='A4',rule=0,tool,redo=[],hist=[],ac,gain,noise,busy=false;
 const RULES=['ඉරි පිටු','කොටු පිටු','හිස් පිටු'],key=i=>name+'|'+(at+i),list=i=>data[key(i)]||(data[key(i)]=[]);
 function save(){try{localStorage.setItem('potkamare',JSON.stringify(data))}catch(e){}}
+window.setNotes=d=>{for(const k in data)delete data[k];Object.assign(data,d);save()};
 const ibeam=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='30'%3E%3Cpath d='M4 3Q10 3 10 8V22Q10 27 4 27M16 3Q10 3 10 8M10 22Q10 27 16 27M7 16H13' fill='none' stroke='%232b1a10' stroke-width='2'/%3E%3C/svg%3E") 10 22, text`;
 const pencur=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M3 41L8 27L31 4Q35 1 39 5Q43 9 40 13L17 36Z' fill='%23d9a04a' stroke='%232b1a10' stroke-width='2'/%3E%3Cpath d='M3 41L8 27L17 36Z' fill='%23e8c99a' stroke='%232b1a10' stroke-width='2'/%3E%3Cpath d='M3 41L5 35L9 39Z' fill='%23222'/%3E%3C/svg%3E") 3 41, crosshair`;
 const pages=[0,1].map(i=>{const d=document.createElement('div');d.className='pg';d.innerHTML='<canvas></canvas><canvas></canvas><span></span><svg viewBox="0 0 46 40" style="'+(i?'right':'left')+':18px" role="button" tabindex="0" aria-label="'+(i?'ඊළඟ':'කලින්')+' පිටුව"><rect width="46" height="40" stroke="none" fill="transparent"/><path d="'+(i?'M16 7Q24 15 33 20Q23 25 17 34M17 9Q25 17 32 20':'M30 7Q22 15 13 20Q23 25 29 34M29 9Q21 17 14 20')+'"/></svg>';sp.append(d);
 const [bg,ink,num,arrow]=d.children,P={d,bg,ink,num,i};let s,base;
-arrow.onpointerdown=e=>e.stopPropagation();arrow.onclick=()=>turn(at+(i?2:-2));arrow.onkeydown=e=>{if(e.key==='Enter')arrow.onclick()};
+arrow.onpointerdown=e=>e.stopPropagation();arrow.onclick=()=>!i&&at===0?close():turn(at+(i?2:-2));arrow.onkeydown=e=>{if(e.key==='Enter')arrow.onclick()};
 const pt=e=>{const r=d.getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.width).toFixed(4),.5]};
 d.onpointerdown=e=>{if(e.button||busy||tool.k==='txt')return;d.setPointerCapture(e.pointerId);base=document.createElement('canvas');base.width=ink.width;base.height=ink.height;base.getContext('2d').drawImage(ink,0,0);s={k:tool.k,c:tool.c,p:[pt(e)]};audio()};
 d.onpointermove=e=>{const p=pt(e);d.style.cursor=tool.k==='pencil'?pencur:p[1]>3/(size==='A4'?28:24)?ibeam:'default';if(!s)return;const q=s.p[s.p.length-1];s.p.push(p);const g=ink.getContext('2d');g.clearRect(0,0,ink.width,ink.height);g.drawImage(base,0,0);draw(g,s,ink.width);
@@ -305,8 +320,19 @@ function leaf(front,back){const l=document.createElement('div');l.className='lea
 function audio(){try{if(!ac){ac=new AudioContext();const n=ac.sampleRate;noise=ac.createBuffer(1,n,n);const a=noise.getChannelData(0);for(let i=0;i<n;i++)a[i]=Math.random()*2-1;const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=noise;s.loop=true;f.type='bandpass';f.frequency.value=3200;gain=ac.createGain();gain.gain.value=0;s.connect(f).connect(gain).connect(ac.destination);s.start()}ac.resume()}catch(e){}}
 function rustle(freq,dur,vol){audio();if(!noise)return;const t=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();s.buffer=noise;f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(freq,t);f.frequency.exponentialRampToValueAtTime(freq/3,t+dur);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(vol,t+dur*.3);v.gain.linearRampToValueAtTime(0,t+dur);s.connect(f).connect(v).connect(ac.destination);s.start(t);s.stop(t+dur)}
 const spin=(el,a,b,ms)=>el.animate([{transform:`rotateY(${a}deg)`},{transform:`rotateY(${b}deg)`}],{duration:ms,easing:'ease-in-out',fill:'forwards'}).finished;
+// පිටුව තීරු වලට කපලා නැමෙන කඩදාසියක් විදිහට අඳිනවා
+function curl(front,back,a,b,ms){const d=pages[1].d,W=d.offsetWidth,H=d.offsetHeight,pad=60,k=Math.min(devicePixelRatio||1,2),c=document.createElement('canvas');
+c.width=(2*W+2*pad)*k;c.height=(H+2*pad)*k;c.style.cssText=`position:absolute;pointer-events:none;z-index:3;left:${d.offsetLeft-W-pad}px;top:${d.offsetTop-pad}px;width:${2*W+2*pad}px;height:${H+2*pad}px`;sp.append(c);
+const g=c.getContext('2d'),N=60,du=W/N,dir=Math.sign(b-a),F=2200,t0=performance.now();g.scale(k,k);
+const frame=q=>{const th=a+(b-a)*(q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2),bend=1.25*Math.sin(th),S=[];let x=0,z=0;
+for(let n=0;n<N;n++){const u=(n+.5)/N,p=Math.max(0,Math.min(Math.PI,th-dir*bend*(Math.pow(u,1.6)-.3))),x1=x+du*Math.cos(p),z1=z+du*Math.sin(p);S.push({n,p,x0:x,x1,z:(z+z1)/2});x=x1;z=z1}
+g.clearRect(0,0,2*W+2*pad,H+2*pad);const ox=pad+W,sc=v=>F/(F-v);
+const tip=ox+x*sc(z),sh=g.createLinearGradient(tip-70,0,tip+70,0);sh.addColorStop(0,'#1a0a0200');sh.addColorStop(.5,`rgba(26,10,2,${.3*Math.sin(th)})`);sh.addColorStop(1,'#1a0a0200');g.fillStyle=sh;g.fillRect(tip-70,pad,140,H);
+S.sort((m,n)=>m.z-n.z).forEach(s=>{const face=Math.cos(s.p)>=0,img=face?front:back,iw=img.width/N,s0=sc(s.z),l=ox+Math.min(s.x0,s.x1)*s0,w=Math.abs(s.x1-s.x0)*s0+.8,hh=H*s0,y=pad+(H-hh)/2;
+g.drawImage(img,(face?s.n:N-1-s.n)*iw,0,iw,img.height,l,y,w,hh);const dim=.38*Math.pow(Math.sin(s.p),1.5);g.fillStyle=face?`rgba(40,18,4,${dim})`:`rgba(40,18,4,${dim*.8})`;g.fillRect(l,y,w,hh)})};
+frame(0);return new Promise(done=>{const step=now=>{const q=Math.min((now-t0)/ms,1);frame(q);q<1?requestAnimationFrame(step):(c.remove(),done())};requestAnimationFrame(step)})}
 async function turn(to){if(document.activeElement.id==='ty')document.activeElement.blur();to=Math.max(0,to-to%2);if(busy||to===at)return;busy=true;const next=to>at,L=snap(0),R=snap(1);at=to;render();save();
-const hold=place(next?L:R,next?0:1),l=next?leaf(R,snap(0)):leaf(snap(1),L);rustle(4200,.6,.35);await spin(l,next?0:-180,next?-180:0,650);l.remove();hold.remove();busy=false}
+const hold=place(next?L:R,next?0:1),fr=next?R:snap(1),bk_=next?snap(0):L;rustle(4200,.8,.35);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)await curl(fr,bk_,next?0:Math.PI,next?Math.PI:0,850);hold.remove();busy=false}
 
 let mode='si',tab=0,box=null,last='';
 const MX=.12,FONTS=[['Noto Sans Sinhala','සරල'],['Noto Serif Sinhala','පොත්'],['Abhaya Libre','අභය'],['Gemunu Libre','ගැමුණු']],st={f:0,z:.76};
@@ -422,19 +448,22 @@ g.fillStyle='#8e1f30';g.beginPath();pts.forEach(([x,y,w],i)=>i?g.lineTo(x-w,y):g
 for(let i=1;i<pts.length;i++){const [x,y,w,l]=pts[i-1],[X,Y,W,L]=pts[i];g.strokeStyle=L<0?`rgba(40,0,8,${-L*.6})`:`rgba(255,150,160,${L*.5})`;g.lineWidth=(w+W)*.9;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();
 g.strokeStyle='#ffb8b866';g.lineWidth=1.2;g.beginPath();g.moveTo(x-w*.35,y);g.lineTo(X-W*.35,Y);g.stroke()}
 p<1?requestAnimationFrame(step):res()};requestAnimationFrame(step)})}}
-async function close(){if(busy)return;busy=true;save();
-const rib=ribbon();await rib.done;await wait(300);
+let closing=0,skipNow=null,skipped=false;
+document.addEventListener('pointerdown',()=>{if(closing&&!skipped&&performance.now()-closing>600){skipped=true;skipNow();sp.getAnimations({subtree:true}).forEach(a=>{if(a.effect.getTiming().iterations!==Infinity)a.finish()})}},true);
+async function close(){if(busy)return;busy=true;save();closing=performance.now();skipped=false;
+const skip=new Promise(r=>skipNow=r),pause=ms=>Promise.race([wait(ms),skip]);
+const rib=ribbon();await Promise.race([rib.done,skip]);await pause(300);
 const W=sp.offsetWidth/2,H=sp.offsetHeight,face=()=>{const c=document.createElement('canvas');c.width=W*2;c.height=H*2;const g=c.getContext('2d');g.scale(2,2);g.fillStyle='#4d1c15';g.fillRect(0,0,W,H);return[c,g]};
 const [front,f]=face(),d=pages[0].d;f.drawImage(snap(0),d.offsetLeft,d.offsetTop,d.offsetWidth,d.offsetHeight);
 const [cover,g]=face();g.strokeStyle='#c89a48';g.lineWidth=4;g.strokeRect(30,30,W-60,H-60);g.fillStyle='#e9d5a8';g.textAlign='center';g.font=`800 ${W*.09}px 'Gemunu Libre'`;g.fillText(name,W/2,H*.35,W*.8);
 const l=document.createElement('div');l.className='leaf';l.append(front,cover);Object.assign(l.style,{left:0,top:0,width:W+'px',height:H+'px',transformOrigin:'right'});sp.append(l);
 const gut=$('gut');pages[0].d.style.visibility=gut.style.visibility='hidden';sp.style.background='linear-gradient(90deg,transparent 50%,#4d1c15 50%)';sp.style.boxShadow='none';
-rustle(2500,.9,.3);await spin(l,0,180,1100);rustle(300,.2,.8);await wait(350);
+rustle(2500,.9,.3);await spin(l,0,180,skipped?1:1100);rustle(300,.2,.8);await pause(350);
 const ui=['side','tools','rc','flies'].map($);ui.forEach(x=>{x.style.transition='opacity .6s';x.style.opacity=0});
-const cam=sp.animate([{transform:'none'},{transform:`translateX(${-W/2}px) scale(1.08)`}],{duration:1600,easing:'ease-in-out',fill:'forwards'});await wait(1500);
-$('fade').style.opacity=1;await wait(700);
+const cam=sp.animate([{transform:'none'},{transform:`translateX(${-W/2}px) scale(1.08)`}],{duration:skipped?1:1600,easing:'ease-in-out',fill:'forwards'});await pause(1500);
+$('fade').style.opacity=1;await pause(700);
 bk.style.transition='none';bk.classList.remove('on');window.bookOpen=false;l.remove();rib.c.remove();cam.cancel();ui.forEach(x=>x.style.opacity='');sp.style.background=sp.style.boxShadow=pages[0].d.style.visibility=gut.style.visibility='';
-await wait(200);$('fade').style.opacity=0;bk.style.transition='';busy=false}
+await wait(200);$('fade').style.opacity=0;bk.style.transition='';busy=false;closing=0}
 function btn(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=()=>fn(b);$('side').append(b);return b}
 const jump=document.createElement('input');jump.type='number';jump.min=1;jump.placeholder='පිටු අංකය';jump.setAttribute('aria-label','පිටු අංකය ලියා Enter ඔබන්න');jump.onkeydown=e=>{if(e.key==='Enter'&&jump.value>0){turn(Math.min(2000,+jump.value)-1);jump.value=''}};$('side').append(jump);
 btn('ආපසු ගන්න',()=>{const k=hist.pop();if(k&&data[k].length){redo.push([k,data[k].pop()]);save();render()}});
@@ -521,7 +550,7 @@ b.style.display='none';window.toggleSound=()=>{b.onclick();return on};
 <p><b>ඉල්ලන හේතුව:</b> පොත් කාමරේ ඔයාව හඳුනාගන්න.<br><b>සිද්ද වෙන දේ:</b> ඔයාගෙ නම, email එක සහ profile පින්තූරය මේ website එකේ Firebase project එකට ලැබෙනවා. Password එක ලැබෙන්නෙ නෑ.<br><b>වාසිය:</b> Drive save එකට මුල් පියවර.</p>
 <button id="in">Google එකෙන් login වෙන්න</button><small id="e1" role="status"></small><div id="pf" hidden><span id="ph"><b></b><img alt="profile පින්තූරය" referrerpolicy="no-referrer"></span><div><input id="nm" aria-label="ඔයාගෙ නම (වෙනස් කරන්න පුලුවන්)" title="නම වෙනස් කරන්න click කරන්න" maxlength="40" spellcheck="false"><span id="lr"><span id="ld"></span><button id="cam" title="පින්තූරයක් දාන්න" aria-label="පින්තූරයක් දාන්න"><svg width="18" height="18" viewBox="0 0 24 24" fill="#3a1e0c"><path fill-rule="evenodd" d="M8 4h8l1.5 3H21a1 1 0 011 1v11a1 1 0 01-1 1H3a1 1 0 01-1-1V8a1 1 0 011-1h3.500zM12 9.500a4 4 0 100 8 4 4 0 000-8z"/></svg></button><input id="pick" type="file" accept="image/*" hidden></span></div></div></article>
 <article><h4>Google Drive</h4>
-<p><b>ඉල්ලන හේතුව:</b> සටහන් ඔයාගෙම Drive එකේ save කරන්න.<br><b>සිද්ද වෙන දේ:</b> මේ පොත් කාමරේට ඔයාගෙ Drive එකේ අලුත් file හදලා සටහන් ඒවායේ save කරන්න පුලුවන් වෙනවා. ඔයාගෙ Drive එකේ දැනට තියෙන අනිත් පින්තූර, documents වගේ ඒවා මේකට පේන්නෙත් නෑ, වෙනස් කරන්න බෑ. ඔයාම තෝරලා දෙන file එකක් විතරක් අරින්න පුලුවන්.<br><b>වාසිය:</b> browser data මැකුවත් සටහන් බේරගන්න. <b>Auto-save තාම හදමින් තියෙන්නෙ.</b></p>
+<p><b>ඉල්ලන හේතුව:</b> සටහන් ඔයාගෙම Drive එකේ save කරන්න.<br><b>සිද්ද වෙන දේ:</b> මේ පොත් කාමරේට ඔයාගෙ Drive එකේ අලුත් file හදලා සටහන් ඒවායේ save කරන්න පුලුවන් වෙනවා. ඔයාගෙ Drive එකේ දැනට තියෙන අනිත් පින්තූර, documents වගේ ඒවා මේකට පේන්නෙත් නෑ, වෙනස් කරන්න බෑ. ඔයාම තෝරලා දෙන file එකක් විතරක් අරින්න පුලුවන්.<br><b>වාසිය:</b> browser data මැකුවත් සටහන් බේරගන්න. Page එක refresh කලොත් හෝ පැයකට විතර පස්සෙ, auto-save දිගටම යන්න ආයෙ අවසර බටන් එක ඔබන්න.</p>
 <button id="dr">Drive අවසරය දෙන්න</button><small id="e2" role="status"></small></article>
 <p>දත්ත ආරක්ෂා වෙන විදිහ දැනගන්න <button class="go" data-go="sc">Security</button> කොටස බලන්න.</p>
 </section>
@@ -529,7 +558,7 @@ b.style.display='none';window.toggleSound=()=>{b.onclick();return on};
 <h3>ආරක්ෂාව</h3>
 <ul><li>Login වෙන්නෙ Google එකේම window එකෙන්. ඔයාගෙ password එක මේ website එකට පේන්නෙ නෑ.</li>
 <li>Login වුනාම නම, email සහ පින්තූරය Firebase Authentication එකේ තැන්පත් වෙනවා. Website එකේ හිමිකරු UnyZERO ට ඒ ගිණුම් ලැයිස්තුවේ email සහ නම බලන්න පුලුවන්.</li>
-<li>දැනට ඔයා ලියන සටහන් තියෙන්නෙ මේ browser එකේ විතරයි. Browser data මැකුවොත් නැති වෙනවා.</li>
+<li>Drive auto-save on නැති වෙලාවට ලියන සටහන් තියෙන්නෙ මේ browser එකේ විතරයි. Browser data මැකුවොත් ඒවා නැති වෙනවා.</li>
 <li>පොදු computer එකක නම් වැඩේ ඉවර වුනාම logout වෙන්න.</li>
 <li>දුන්න අවසර ඕනම වෙලාවක <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">Google Account එකෙන්</a> අයින් කරන්න පුලුවන්.</li></ul>
 </section>
@@ -563,14 +592,15 @@ else if(b.id==='cp'){const c=document.getElementById('cr');(navigator.clipboard?
 #nm{width:100%;max-width:360px;padding:0;border:0;border-bottom:2px dashed transparent;background:none;color:var(--ink);font:700 22px/1.4 'Gemunu Libre',sans-serif}
 #nm:hover,#nm:focus{border-bottom-color:#7a4f1f;outline:0}
 #ld{font-size:15px;line-height:1.3}#lr{display:flex;align-items:center;gap:8px}#set #cam{padding:1px 3px;background:none;border:0;box-shadow:none;line-height:0;cursor:pointer}
+#dt{position:fixed;left:14px;bottom:12px;z-index:26;padding:6px 14px;background:#d9be89;color:#2b1a10;border:3px solid #2b1a10;border-radius:5px;font:500 14px 'Noto Sans Sinhala',sans-serif}#dt[hidden]{display:none}
 .si small{display:block;margin-top:8px;font-size:14px;color:#7a210f}</style>
 <script>
 (()=>{
 // Firebase console එකෙන් ගන්න firebaseConfig එක මෙතනට
 const CONFIG={apiKey:"AIzaSyDZW8EyxNgee33Tkyxb-eNCP9G2C2nCtOw",authDomain:"pothkamare-b37db.firebaseapp.com",projectId:"pothkamare-b37db",appId:"1:334748988956:web:b8903ac29725a9d18d51d9"};
 const $=i=>document.getElementById(i),base='https://www.gstatic.com/firebasejs/13.4.0/';
-let A,auth,user=null;
-const say=(t,id='e1')=>{$('e1').textContent=$('e2').textContent='';$(id).textContent=t};
+let A,auth,user=null,token=null;
+let sayT;const say=(t,id='e1',keep)=>{clearTimeout(sayT);$('e1').textContent=$('e2').textContent='';$(id).textContent=t;if(t&&!keep)sayT=setTimeout(()=>$(id).textContent='',4000)};
 const mask=e=>{const[n,d]=String(e||'').split('@');return(n.length>3?n.slice(0,2)+'*'.repeat(n.length-3)+n.slice(-1):n.slice(0,1)+'**')+(d?'@'+d:'')};
 const key=()=>'potname:'+user.uid;
 const pkey=()=>'potphoto:'+user.uid;
@@ -586,11 +616,38 @@ const i=$('ph').lastChild,src=own||user.photoURL;i.hidden=!src;i.onerror=()=>i.h
 const t=new Date(user.metadata.lastSignInTime);$('ld').textContent='login date: '+t.toLocaleDateString('en-CA')};
 $('nm').onchange=()=>{if(!user)return;const v=$('nm').value.trim();try{v?localStorage.setItem(key(),v):localStorage.removeItem(key())}catch(e){}card()};
 $('nm').onkeydown=e=>{if(e.key==='Enter')$('nm').blur()};
-const show=()=>{card();$('in').textContent=user?'Logout ('+mask(user.email)+')':'Google එකෙන් login වෙන්න';$('in').disabled=$('dr').disabled=!auth};
+const show=()=>{if(!user)token=null;$('dr').textContent=token?'Drive auto-save: ක්‍රියාත්මකයි ✓':'Drive අවසරය දෙන්න';card();$('in').textContent=user?'Logout ('+mask(user.email)+')':'Google එකෙන් login වෙන්න';$('in').disabled=$('dr').disabled=!auth};
 if(!CONFIG){$('in').disabled=$('dr').disabled=true;say('Login තාම සම්බන්ධ කරලා නෑ.');return}
 show();
-Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js')]).then(([app,m])=>{A=m;auth=m.getAuth(app.initializeApp(CONFIG));m.onAuthStateChanged(auth,u=>{user=u;show()})}).catch(()=>say('Login කොටස load වුනේ නෑ. Internet එක බලලා page එක refresh කරන්න.'));
-const signIn=drive=>{const p=new A.GoogleAuthProvider(),id=drive?'e2':'e1';if(drive)p.addScope('https://www.googleapis.com/auth/drive.file');say('',id);A.signInWithPopup(auth,p).then(r=>{const ok=drive&&A.GoogleAuthProvider.credentialFromResult(r).accessToken;say(ok?'Drive අවසරය ලැබුනා.':'Login වුනා.',id)}).catch(e=>say('සම්පූර්ණ වුනේ නෑ. ආයෙ උත්සාහ කරන්න. ('+(e.code||'error')+')',id))};
+Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js')]).then(([app,m])=>{A=m;auth=m.getAuth(app.initializeApp(CONFIG));m.onAuthStateChanged(auth,u=>{user=u;show();if(u&&!token&&ls('potbase:'+u.uid))note('Drive auto-save නැවතිලා. සැකසුම් → අවසර වලින් ආයෙ අවසර දෙන්න.')})}).catch(()=>say('Login කොටස load වුනේ නෑ. Internet එක බලලා page එක refresh කරන්න.','e1',true));
+// Drive auto-save: මේ browser එක, Drive file එක සහ අන්තිමට sync වුන තත්වය තුනම සසඳලා එකතු කරනවා
+let busy=false,lastSent='',lastCheck=0,ownerAsked=false;
+const FILE='pothkamare-save.json',API='https://www.googleapis.com/drive/v3/files',UP='https://www.googleapis.com/upload/drive/v3/files';
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){if(v!==undefined)throw e}};
+const local=u=>{const o={...JSON.parse(ls('potkamare')||'{}')},n=ls('potname:'+u),p=ls('potphoto:'+u);if(n)o['~name']=n;if(p)o['~photo']=p;return o};
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const merge=(base,mine,theirs)=>{const out={};let clash=false;for(const k of new Set([...Object.keys(mine),...Object.keys(theirs)])){let v;if(same(mine[k],theirs[k]))v=mine[k];else if(same(mine[k],base[k]))v=theirs[k];else{v=mine[k];if(!same(theirs[k],base[k])&&theirs[k]!==undefined)clash=true}if(v!==undefined)out[k]=v}return{out,clash}};
+const note=t=>{let n=$('dt');if(!n){n=document.createElement('div');n.id='dt';n.setAttribute('role','status');document.body.append(n)}n.textContent=t;n.hidden=!t;clearTimeout(n.t);n.t=setTimeout(()=>n.hidden=true,5000)};
+const call=async(url,opt={})=>{const r=await fetch(url,{...opt,headers:{Authorization:'Bearer '+token,...opt.headers}});if(!r.ok)throw{status:r.status};return r};
+const create=async(name,text)=>{const b='potk'+Date.now(),body=`--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({name,mimeType:'application/json'})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${text}\r\n--${b}--`;await call(UP+'?uploadType=multipart',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body})};
+const sync=async()=>{if(!token||!user||busy||document.querySelector('#bk.on'))return;busy=true;const uid=user.uid;
+try{const found=(await(await call(API+'?fields=files(id)&orderBy=modifiedTime desc&q='+encodeURIComponent(`name='${FILE}' and trashed=false`))).json()).files[0];
+const remote=found?await(await call(API+'/'+found.id+'?alt=media')).json():null;
+if(document.querySelector('#bk.on')||!user||user.uid!==uid)return;
+const base=JSON.parse(ls('potbase:'+uid)||'{}'),mine=local(uid),{out,clash}=remote?merge(base,mine,remote):{out:mine,clash:false};
+if(clash)await create('pothkamare-conflict-'+new Date().toISOString().slice(0,19)+'.json',JSON.stringify(remote));
+if(!same(local(uid),mine))return; // අලුතින් යමක් වෙනස් වුනා, ඊළඟ වටේ බලමු
+const {['~name']:nm,['~photo']:ph,...notes}=out;
+if(!same(out,mine)){window.setNotes(notes);ls('potname:'+uid,nm||null);ls('potphoto:'+uid,ph||null);card()}
+const text=JSON.stringify(out);
+if(!remote)await create(FILE,text);else if(!same(out,remote)){await call(UP+'/'+found.id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:text})}
+ls('potbase:'+uid,text);ls('potowner',uid);lastSent=JSON.stringify(local(uid));lastCheck=Date.now();
+note(clash?'Drive එකට save වුනා. ගැටුනු පරණ පිටපත වෙනම file එකක තියෙනවා.':'Drive එකට save වුනා ✓')}
+catch(e){if(e.status===401||e.status===403){token=null;show();note(e.status===401?'Drive අවසරය කල් ඉකුත් වුනා. සැකසුම් → අවසර වලින් ආයෙ දෙන්න.':'Drive අවසරය මදි. ආයෙ අවසර දීලා Drive කොටුවට ටික් කරන්න.')}else note('Drive එකට save වුනේ නෑ. ආයෙ උත්සාහ කරනවා.')}
+finally{busy=false}};
+setInterval(()=>{if(token&&user&&(JSON.stringify(local(user.uid))!==lastSent||Date.now()-lastCheck>60000))sync()},6000);
+const startDrive=t=>{const o=ls('potowner');if(o&&o!==user.uid&&!ownerAsked){ownerAsked=true;say('මේ browser එකේ සටහන් වෙන ගිණුමකින් save වුන ඒවා. මේ ගිණුමටත් එකතු කරන්න නම් ආයෙ ඔබන්න.','e2');return}token=t;lastSent='';show();sync()};
+const signIn=drive=>{const p=new A.GoogleAuthProvider(),id=drive?'e2':'e1';if(drive&&user)p.setCustomParameters({login_hint:user.email});if(drive)p.addScope('https://www.googleapis.com/auth/drive.file');say('',id);A.signInWithPopup(auth,p).then(r=>{const ok=drive&&A.GoogleAuthProvider.credentialFromResult(r).accessToken;if(ok){user=r.user;say('Drive අවසරය ලැබුනා.',id);startDrive(ok)}else{say('Login වුනා.',id);if(!ls('potbase:'+r.user.uid)&&Object.keys(local(r.user.uid)).length)$('e2').textContent='Login වෙන්න කලින් save වුන දේවල් තියෙනවා. ඒවා මේ ගිණුමේ Drive එකට යවන්න Drive අවසරය දෙන්න.'}}).catch(e=>say('සම්පූර්ණ වුනේ නෑ. ආයෙ උත්සාහ කරන්න. ('+(e.code||'error')+')',id))};
 $('in').onclick=()=>user?A.signOut(auth).then(()=>say('Logout වුනා.')):signIn(false);
 $('dr').onclick=()=>signIn(true);
 })();
