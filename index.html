@@ -319,11 +319,13 @@ if(gain){const t=ac.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.set
 d.onpointerup=d.onpointercancel=()=>{if(!s)return;list(i).push(s);hist.push(key(i));redo=[];s=null;save()};
 return P});
 sp.insertAdjacentHTML('beforeend','<div id="gut"></div>');
+const plain=e=>{if(!e||!e.l)return e;const {l,...r}=e;return r};
 const sty=(o,i)=>{const e=o.cc&&o.cc[i];return typeof e==='string'?{c:e}:e||{}};
-const fontOf=(o,e,W)=>`500 ${o.u*(e.z||o.z||.76)*W}px '${['Noto Sans Sinhala','Noto Serif Sinhala','Abhaya Libre','Gemunu Libre'][e.f??o.f??0]}',sans-serif`;
+const fontOf=(o,e,W)=>`${e.i?'italic ':''}${e.b?700:500} ${o.u*(e.z||o.z||.76)*W}px '${['Noto Sans Sinhala','Noto Serif Sinhala','Abhaya Libre','Gemunu Libre'][e.f??o.f??0]}',sans-serif`;
 const runs=(o,t)=>{const out=[];for(let i=0;i<t.length;){const k=JSON.stringify(o.cc&&o.cc[i]||null);let j=i+1;while(j<t.length&&JSON.stringify(o.cc&&o.cc[j]||null)===k)j++;out.push([t.slice(i,j),sty(o,i),i,j]);i=j}return out};
 function txtRuns(g,s,W){const y=(s.p[0][1]-s.u*.2)*W,R=runs(s,s.t),w=R.map(([t,e])=>{g.font=fontOf(s,e,W);return g.measureText(t).width});let x=s.p[0][0]*W-(s.a?w.reduce((a,b)=>a+b,0):0);g.textAlign='left';
-R.forEach(([t,e],i)=>{g.font=fontOf(s,e,W);g.fillStyle=e.c||s.c;g.fillText(t,x,y);x+=w[i]})}
+R.forEach(([t,e],i)=>{g.font=fontOf(s,e,W);g.fillStyle=e.l?LINK:e.c||s.c;g.fillText(t,x,y);const px=s.u*(e.z||s.z||.76)*W,line=(dy,th)=>g.fillRect(x,y+px*dy,w[i],Math.max(1,px*th));if(e.l)line(.2,.04);else if(e.u)line(.18,.085);if(e.s)line(-.3,.075);x+=w[i]})}
+const LINK='#8a4b12';
 function marks(g,s,W){g.save();g.globalCompositeOperation='multiply';g.globalAlpha=s.al;g.fillStyle=s.c;const u=s.u*W,h=s.h*u;
 s.r.forEach(([a,b,y],n)=>{const x=a*W,w=(b-a)*W,base=y*W,top=s.st===3?base-h:Math.max(base-u,Math.min(base-h,base-u*.45-h/2));g.beginPath();
 if(s.st===0){const k=h*.16,j=i=>Math.sin(i*2.3+n*1.7+y*40)*h*.05;g.moveTo(x+k,top+j(1));for(let i=1;i<=8;i++)g.lineTo(x+k+w*i/8,top+j(i+1));g.lineTo(x+w-k,top+h+j(3));for(let i=7;i>=0;i--)g.lineTo(x-k+w*i/8,top+h+j(i+5))}
@@ -392,12 +394,12 @@ async function open_(q,value){if(q.n<at||q.n>at+1){await turn(q.n);while(busy)aw
 const P=pages[q.n-at],W=P.d.offsetWidth,b=box=document.createElement('input');b.id='ty';b.value=value;b.setAttribute('aria-label','පිටුවේ ටයිප් කරන්න');
 const m=document.createElement('div');m.id='tm';let prev=value;q.cc=q.cc||Array(value.length).fill(null);
 const paint=()=>{const v=b.value;if(v!==prev){let a=0,z=0;while(a<v.length&&v[a]===prev[a])a++;while(z<Math.min(v.length,prev.length)-a&&v[v.length-1-z]===prev[prev.length-1-z])z++;
-q.cc=[...q.cc.slice(0,a),...Array(v.length-a-z).fill(a?q.cc[a-1]:null),...q.cc.slice(prev.length-z)];prev=v}
+q.cc=[...q.cc.slice(0,a),...Array(v.length-a-z).fill(a?plain(q.cc[a-1]):null),...q.cc.slice(prev.length-z)];prev=v}
 m.textContent='';const A=b.selectionStart,Z=b.selectionEnd,W=P.d.offsetWidth,cut=[...new Set([0,v.length,A,Z,...runs(q,v).map(r=>r[2])])].sort((x,y)=>x-y),caret=()=>{const c=document.createElement('i');c.className='cr';m.append(c)};
-cut.forEach((i,n)=>{if(i===A&&A===Z&&document.activeElement===b)caret();const j=cut[n+1];if(j===undefined)return;const e=document.createElement('span'),y=sty(q,i);e.textContent=v.slice(i,j);e.style.font=fontOf(q,y,W);e.style.color=y.c||q.c;if(i>=A&&j<=Z)e.style.background='#c89a4877';m.append(e)})};
+cut.forEach((i,n)=>{if(i===A&&A===Z&&document.activeElement===b)caret();const j=cut[n+1];if(j===undefined)return;const e=document.createElement('span'),y=sty(q,i);e.textContent=v.slice(i,j);e.style.font=fontOf(q,y,W);e.style.color=y.l?LINK:y.c||q.c;e.style.textDecorationLine=[(y.u||y.l)&&'underline',y.s&&'line-through'].filter(Boolean).join(' ')||'none';e.style.textDecorationThickness=y.l?'1px':'2px';if(i>=A&&j<=Z)e.style.background='#c89a4877';m.append(e)})};
 const look=()=>{Object.assign(b.style,{left:(q.a?0:q.x*W)+'px',width:(q.a?q.x*W:(right(q.n,q.y,q.x)-q.x)*W)+'px',top:(q.y-q.u)*W+'px',height:q.u*W+'px',font:font(q,W),color:q.c,textAlign:q.a?'right':'left'});m.style.cssText=b.style.cssText;m.style.lineHeight=b.style.height;b.style.color='transparent';b.style.caretColor='transparent';paint()};
 look();P.d.append(m,b);b.focus();b.q=q;let done=false,locked=false;
-b.format=o=>{paint();for(let k=b.selectionStart;k<b.selectionEnd;k++)q.cc[k]={...sty(q,k),...o};paint();flow()};b.colour=c=>b.format({c});
+b.format=(o,a=b.selectionStart,z=b.selectionEnd)=>{paint();for(let k=a;k<z;k++)q.cc[k]={...sty(q,k),...o};paint();flow()};b.all=(k,a,z)=>{paint();for(let i=a;i<z;i++)if(!sty(q,i)[k])return false;return true};b.linkAt=i=>sty(q,i).l;b.colour=c=>b.format({c});
 const held=()=>locked&&b.selectionStart<b.selectionEnd;b.held=held;
 // අකුරෙන් අකුර select කිරීම
 const at_=cx=>{const r=P.d.getBoundingClientRect(),v=b.value,x=(cx-r.left)/r.width-(q.a?q.x-width(v,q):q.x);let best=0,d=Math.abs(x),p='';for(const {segment} of new Intl.Segmenter().segment(v)){p+=segment;const e=Math.abs(width(p,q)-x);if(e<d){d=e;best=p.length}}return best};
@@ -415,7 +417,7 @@ b.oninput=e=>{paint();if(!e.isComposing)flow()};b.addEventListener('compositione
 b.onpaste=e=>{if(held())return e.preventDefault();if(q.a)return;e.preventDefault();const paras=e.clipboardData.getData('text').replace(/\r/g,'').split('\n'),a=b.selectionStart;
 paras[0]=b.value.slice(0,a)+paras[0];paras[paras.length-1]+=b.value.slice(b.selectionEnd);let cur={...q,cc:null},rest='';
 paras.forEach((t,i)=>{if(i){put(cur,rest);cur=down(cur)}[cur,rest]=wrap(cur,t)});end(false);open_(cur,rest)};
-b.onblur=()=>end(true);
+b.onblur=()=>{if(!b.keep)end(true)};b.done_=()=>end(true);
 b.onkeydown=ev=>{if(ev.isComposing)return;if(ev.key===' ')word();if(ev.key==='Enter'||ev.key==='Escape'){ev.preventDefault();word();const next=down(q);if(q.a)next.x=q.x;end(true);if(ev.key==='Enter')open_(next,'')}};
 b.onpointerdown=ev=>ev.stopPropagation();b.ondblclick=ev=>{ev.stopPropagation();if(!b.value){end(false);type(P,ev)}}}
 function type(P,e){if(tool.k!=='txt'||busy)return;const r=P.d.getBoundingClientRect(),u=unit(),W=r.width,x=(e.clientX-r.left)/W,n=at+P.i;
@@ -449,7 +451,24 @@ const SETS=[['Maths','+ − × ÷ = ≠ ≈ ≤ ≥ ± √ ∛ ∫ ∑ ∞ π θ
 function symbols(){grid.textContent='';SETS[tab][1].split(' ').forEach(ch=>kbtn(grid,ch,()=>{const a=document.activeElement;if(a&&a.id==='ty'&&!a.held()){a.setRangeText(ch,a.selectionStart,a.selectionEnd,'end');a.oninput({})}}))}
 SETS.forEach(([n],i)=>kbtn(tabs,n,b=>{tab=i;pick(tabs,b);symbols()}));
 pick(langs,langs.children[0]);pick(tabs,tabs.children[0]);symbols();
-const inks=row(ed),fonts=row(ed),sizes=row(ed);
+const inks=row(ed),fonts=row(ed),sizes=row(ed),marks_=row(ed),linkbox=document.createElement('div');ed.append(linkbox);linkbox.id='lk';linkbox.hidden=true;
+const live=()=>box&&box.isConnected?box:null,range_=b=>b.selectionStart<b.selectionEnd?[b.selectionStart,b.selectionEnd]:[0,b.value.length];
+[['B','b','Bold'],['I','i','Italic'],['U','u','Underline'],['S','s','Strikethrough']].forEach(([t,k,l])=>{const x=kbtn(marks_,t,()=>{const b=live();if(!b)return;const [a,z]=range_(b),on=!b.all(k,a,z);b.format({[k]:on?1:0},a,z)},'mk_'+k);x.title=l;x.setAttribute('aria-label',l)});
+const lb=kbtn(marks_,'🔗',()=>{const b=live();linkbox.hidden=false;linkbox.textContent='';
+if(!b||b.selectionStart===b.selectionEnd){linkbox.textContent='මුලින් link කරන වචන select කරන්න.';return}
+const a=b.selectionStart,z=b.selectionEnd,i=document.createElement('input'),note_=document.createElement('small');b.keep=true;i.placeholder='https://…';i.setAttribute('aria-label','Link ලිපිනය');i.value=b.linkAt(a)||'';
+const close_=()=>{linkbox.hidden=true;b.keep=false;if(b.isConnected){b.focus();b.setSelectionRange(a,z);b.format({},a,z)}},set=u=>{b.format({l:u},a,z);close_()};
+const ok=()=>{let u=i.value.trim();if(!u)return;if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;if(!/^https?:\/\/[^\s]+$/i.test(u)){note_.textContent='http හෝ https ලිපිනයක් දෙන්න.';return}set(u)};
+i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')ok();if(e.key==='Escape')close_()};
+linkbox.append(i);[['දාන්න',ok],['link අයින් කරන්න',()=>set('')],['නවත්වන්න',close_]].forEach(([t,f])=>{const x=document.createElement('button');x.textContent=t;x.onclick=f;linkbox.append(x)});linkbox.append(note_);i.focus()});
+lb.title='Link';lb.setAttribute('aria-label','Link');
+// ලියා අවසන් link එකක් ඔබුවම
+const linkHit=(P,e)=>{const r=P.d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,line=Math.ceil((e.clientY-r.top)/r.width/unit());
+for(const o of data[name+'|'+(at+P.i)]||[]){if(o.k!=='txt'||!o.cc||Math.round(o.p[0][1]/unit())!==line)continue;const x0=o.a?o.p[0][0]-width(o.t,o):o.p[0][0];
+for(const [,y,i,j] of runs(o,o.t))if(y.l&&x>=x0+width(o.t.slice(0,i),o)&&x<=x0+width(o.t.slice(0,j),o))return y.l}return ''};
+let wait_=0;pages.forEach(P=>{P.d.addEventListener('mousemove',e=>{if((tool.k==='txt'||e.ctrlKey)&&linkHit(P,e))P.d.style.cursor='pointer'});
+P.d.addEventListener('click',e=>{clearTimeout(wait_);if(e.detail!==1||busy||live()||e.target.closest('svg,input')||!(tool.k==='txt'||e.ctrlKey))return;const u=linkHit(P,e);if(/^https?:\/\//i.test(u))wait_=setTimeout(()=>{if(!live())window.open(u,'_blank','noopener,noreferrer')},320)});
+P.d.addEventListener('mousedown',e=>{if(e.detail>1)clearTimeout(wait_)})});
 ['#1d3f91','#191919','#b02a2a','#24704a','#6a2c80','#8a4b12'].forEach(c=>{const b=kbtn(inks,'',()=>{if(box&&box.isConnected&&box.selectionStart<box.selectionEnd){box.colour(c);return}tool={k:'txt',c};pick(inks,b);restyle()},'dot');b.style.background=c;b.setAttribute('aria-label','අකුරු පාට '+c)});
 FONTS.forEach(([f,t],i)=>{kbtn(fonts,t,b=>{if(box&&box.isConnected&&box.selectionStart<box.selectionEnd){document.fonts.load(`500 20px '${f}'`,'අ').finally(()=>box.isConnected&&box.format({f:i}));return}st.f=i;pick(fonts,b);document.fonts.load(`500 20px '${f}'`,'අ').finally(()=>{restyle();render()})}).style.fontFamily=f});
 [['කුඩා',.62],['මධ්‍යම',.76],['ලොකු',.92]].forEach(([t,z])=>kbtn(sizes,t,b=>{if(box&&box.isConnected&&box.selectionStart<box.selectionEnd){box.format({z});return}st.z=z;pick(sizes,b);restyle()}));
@@ -582,7 +601,7 @@ let preview=()=>{};
 addEventListener('DOMContentLoaded',()=>{
 $('sheet').insertAdjacentHTML('beforeend','<section id="usb" class="si" hidden><h3>විෂය තේරීම</h3><div id="usj"></div><p><small>විෂය මාරු කලාට සටහන් මැකෙන්නෙ නෑ. ආයෙ තේරුවම ඒවා එනවා. ICT ගන්න පුලුවන් එක තැනකින් විතරයි.</small></p><h3>පොත් නම සහ කවරය</h3><div id="ube"><div><label>පොත <select id="ubs"></select></label><label>නම <input id="ubt" maxlength="30"></label><p><button id="ubp">photo / art එකක් දාන්න</button> <button id="ubx">photo අයින් කරන්න</button></p><div id="usz">පිටු ප්‍රමාණය: <button>A4</button> <button>B5</button></div><div class="ar">අපේ art: <span id="ua"></span></div><div class="sl">ප්‍රමාණය <input id="ubz" type="range" min="1" max="100" aria-label="ප්‍රමාණය"><output id="uzn"></output><button id="uzr" title="මුල් ගාන" aria-label="ප්‍රමාණය මුල් ගානට">↺</button></div><div class="sl">උස <input id="uby" type="range" min="0" max="100" aria-label="උස"><output id="uyn"></output><button id="uyr" title="මුල් ගාන" aria-label="උස මුල් ගානට">↺</button></div><small id="ubm" role="status"></small><input id="ubf" type="file" accept="image/png,image/webp,image/jpeg" hidden></div><canvas id="ubv" width="300" height="424" aria-label="කවරයේ පෙරදසුන"></canvas></div></section>');
 document.querySelector('#set [data-x]').insertAdjacentHTML('beforebegin','<button data-t="usb" aria-pressed="false">පොත්</button>');
-document.head.insertAdjacentHTML('beforeend','<style>#ube{display:flex;gap:22px;align-items:flex-start}#ube>div{flex:1}#ube label{display:block;margin:0 0 8px}#ube select,#ubt{font:inherit;padding:3px 6px;border:2px solid var(--ink);border-radius:3px;background:#fbf3d9;color:var(--ink)}#ube input[type=range]{width:70%;vertical-align:middle;accent-color:#8a4b12}#ubv{width:210px;border:6px solid #4d1c15;border-radius:6px;background:#4d1c15}#usj button:disabled{opacity:.4}#usz{margin:0 0 20px}.ar{display:flex;align-items:center;gap:8px;margin:0 0 10px}#ua button{padding:3px;margin:0 6px 8px 0;vertical-align:middle;background:#4d1c15!important}#ua button[aria-pressed=true]{outline:3px solid #e0a63a}#ua img{display:block;height:74px;width:54px;object-fit:contain}.sl{display:flex;align-items:center;gap:8px;margin:0 0 8px}.sl input{flex:1}.sl output{width:2.4em;text-align:right}#set .sl button{padding:0 7px;color:#6b3716;font:700 20px serif}#usj p{display:flex;gap:8px;margin:6px 0}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>#ube{display:flex;gap:22px;align-items:flex-start}#ube>div{flex:1}#ube label{display:block;margin:0 0 8px}#ube select,#ubt{font:inherit;padding:3px 6px;border:2px solid var(--ink);border-radius:3px;background:#fbf3d9;color:var(--ink)}#ube input[type=range]{width:70%;vertical-align:middle;accent-color:#8a4b12}#ubv{width:210px;border:6px solid #4d1c15;border-radius:6px;background:#4d1c15}#usj button:disabled{opacity:.4}#usz{margin:0 0 20px}#ed .mk_b{font-weight:800}#ed .mk_i{font-style:italic}#ed .mk_u{text-decoration:underline}#ed .mk_s{text-decoration:line-through}#lk{display:flex;flex-direction:column;gap:5px;margin-top:6px}#lk input{width:100%;box-sizing:border-box;font:14px sans-serif;padding:4px;border:2px solid var(--ink);border-radius:3px}.ar{display:flex;align-items:center;gap:8px;margin:0 0 10px}#ua button{padding:3px;margin:0 6px 8px 0;vertical-align:middle;background:#4d1c15!important}#ua button[aria-pressed=true]{outline:3px solid #e0a63a}#ua img{display:block;height:74px;width:54px;object-fit:contain}.sl{display:flex;align-items:center;gap:8px;margin:0 0 8px}.sl input{flex:1}.sl output{width:2.4em;text-align:right}#set .sl button{padding:0 7px;color:#6b3716;font:700 20px serif}#usj p{display:flex;gap:8px;margin:6px 0}</style>');
 preview=function(){const k=$('ubs').value;if(!k)return;const g=$('ubv').getContext('2d');g.fillStyle='#4d1c15';g.fillRect(0,0,300,424);g.strokeStyle='#c89a48';g.lineWidth=2;g.strokeRect(15,15,270,394);coverArt(g,300,424,k)};
 const nums=()=>{$('uzn').textContent=$('ubz').value;$('uyn').textContent=$('uby').value};
 function fields(){const k=$('ubs').value,m=meta(k);$('ubt').value=m.n||'';$('ubt').placeholder=k;const [z,y]=pos(m);$('ubz').value=Math.round(z*100);$('uby').value=Math.round(y*100);nums();$('uzr').disabled=$('uyr').disabled=!m.img;
