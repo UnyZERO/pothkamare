@@ -301,6 +301,14 @@ body::after{content:'';position:fixed;inset:0;z-index:25;pointer-events:none;bac
 .lang{display:flex;justify-content:center;gap:12px;cursor:default;font:700 15px 'Noto Serif Sinhala',serif;color:#3a2008;padding:2px 0}
 #uback{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:20;font:700 15px 'Noto Serif Sinhala',serif;color:#3a2008;background:#e6d3a3;border:3px solid #4a2610;border-radius:6px;padding:4px 16px;cursor:pointer}#uback[hidden]{display:none}
 #lk .upick{flex-direction:column;gap:5px;margin-top:5px}.upick select,.upick input{width:100%;box-sizing:border-box;font:13px 'Noto Sans Sinhala',sans-serif;padding:3px;color:#2b1805;-webkit-text-fill-color:#2b1805;opacity:1;background:#f1e3bb;border:2px solid #5a3214;border-radius:3px}.upick option{color:#2b1805;background:#f1e3bb}
+body>#lk{position:fixed;z-index:65;width:264px;box-sizing:border-box;margin:0;padding:10px;background:#e6d3a3;color:#2b1805;border:4px solid #4a2610;border-radius:7px;box-shadow:0 10px 28px #000b,inset 0 0 0 2px #b8893e;font:13px 'Noto Sans Sinhala',sans-serif}body>#lk[hidden]{display:none}
+body>#lk div{flex-wrap:wrap;gap:6px;margin-top:6px}body>#lk input{color:#2b1805;background:#f1e3bb}body>#lk button{font:700 13px 'Noto Serif Sinhala',serif;color:#2b1805;background:#d9bc7e;border:2px solid #4a2610;border-radius:4px;padding:5px 10px;cursor:pointer}
+body>#lk .uor{display:flex;align-items:center;gap:8px;margin:7px 0 0;font-weight:700}.uor::before,.uor::after{content:'';flex:1;height:1px;background:#8a5a2080}
+body>#lk .upick{align-items:stretch;padding:0 8px}body>#lk .urow{flex-wrap:nowrap;align-items:center;margin:0}body>#lk .urow select{flex:1;width:auto;min-width:0}body>#lk .urow input{width:62px;flex:none}
+body>#lk .upick{width:100%;box-sizing:border-box;padding:0 10px}body>#lk .upick>select{width:100%;align-self:center}body>#lk .upick .urow select{flex:1;width:auto}body>#lk .upick .unum input{border:0;background:transparent;width:0;flex:1;padding:4px 6px}body>#lk .unum{display:flex;align-items:center;flex:none;width:80px;background:#f1e3bb;border:2px solid #5a3214;border-radius:3px}
+body>#lk .unum input{width:100%;min-width:0;border:0;background:none;outline:0}body>#lk .unum input::placeholder{color:#2b180566;-webkit-text-fill-color:#2b180566}
+body>#lk .unum>span{display:flex;flex-direction:column;padding-right:3px}body>#lk .unum button{font:9px/1 sans-serif;background:none;border:0;box-shadow:none;margin:0;padding:1px 3px;color:#5a3214;min-width:0}body>#lk .unum button:hover{color:#b0701c}
+body>#lk .ulock{opacity:.35;filter:grayscale(.6) brightness(.85);pointer-events:none}body>#lk button.udef{background:linear-gradient(#f0d08a,#c2903c);box-shadow:0 0 0 2px #b8893e}
 #tm .cr{display:inline-block;width:0;height:1em;vertical-align:-.15em;box-shadow:0 0 0 1px #3f2614;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 #ty::selection{background:transparent;color:transparent}
 #tm{position:absolute;z-index:3;white-space:pre;overflow:hidden;pointer-events:none;border:0!important;background:none!important}
@@ -493,12 +501,13 @@ function goPage(b,p){if(box&&box.isConnected)box.done_();if(b===name)turn(p);els
 function follow(u){if(busy)return;const [,b,p]=u.split(':');came.push([name,at]);goPage(decodeURIComponent(b),+p);bb.hidden=false}
 bb.onclick=()=>{if(busy)return;const x=came.pop();if(x)goPage(...x);bb.hidden=!came.length};
 function linkClear(){came.length=0;bb.hidden=true}
-function bookPicker(to,set){const w=to.appendChild(document.createElement('div'));w.className='upick';const add=t=>w.appendChild(document.createElement(t)),B=add('select'),L=add('select'),n=add('input');
-B.setAttribute('aria-label','පොත');L.setAttribute('aria-label','පාඩම');n.setAttribute('aria-label','පිටු අංකය');n.type='number';n.min=1;n.max=2000;n.value=1;
+function bookPicker(to,changed){const w=to.appendChild(document.createElement('div'));w.className='upick';const mk=(p,t)=>p.appendChild(document.createElement(t)),B=mk(w,'select'),row=mk(w,'div'),L=mk(row,'select'),num=mk(row,'span'),n=mk(num,'input');
+row.className='urow';num.className='unum';B.setAttribute('aria-label','පොත');L.setAttribute('aria-label','පාඩම');n.setAttribute('aria-label','පිටු අංකය');n.placeholder='පිටුව';n.inputMode='numeric';n.maxLength=4;
+const step=mk(num,'span');[['▲',1],['▼',-1]].forEach(([t,d])=>{const x=kbtn(step,t,()=>{n.value=Math.min(2000,Math.max(1,(+n.value||0)+d));changed()});x.setAttribute('aria-label',d>0?'ඊළඟ අංකය':'කලින් අංකය')});
 chosen().forEach(c=>[c[0],c[1]].forEach(k=>B.append(new Option(bookTitle(k),k))));
-const fill=()=>{L.textContent='';L.append(new Option('— පාඩම තෝරන්න —',''));const walk=(o,d)=>{if(d)L.append(new Option('· '.repeat(d-1)+o.t+(o.a?' (පි. '+o.a+')':''),o.a||''));(o.k||[]).forEach(c=>walk(c,d+1))},t=data['#'+B.value];if(t)walk(t,0);n.value=1};
-B.onchange=fill;L.onchange=()=>{if(L.value)n.value=L.value};fill();
-kbtn(w,'මේ පිටුවට link කරන්න',()=>set('pot:'+encodeURIComponent(B.value)+':'+(Math.min(2000,Math.max(1,Math.floor(+n.value)||1))-1)))}
+const fill=()=>{L.textContent='';L.append(new Option('පාඩම',''));const walk=(o,d)=>{if(d)L.append(new Option('· '.repeat(d-1)+o.t+(o.a?' (පි. '+o.a+')':''),o.a||''));(o.k||[]).forEach(c=>walk(c,d+1))},t=data['#'+B.value];if(t)walk(t,0);n.value=''};
+B.onchange=()=>{fill();changed()};L.onchange=()=>{n.value=L.value;changed()};n.oninput=()=>{n.value=n.value.replace(/\D/g,'');changed()};fill();
+const get=()=>'pot:'+encodeURIComponent(B.value)+':'+(Math.min(2000,Math.max(1,+n.value||1))-1);get.used=()=>L.selectedIndex>0||!!n.value;return get}
 function kbtn(to,t,fn,cls){const b=document.createElement('button');b.textContent=t;if(cls)b.className=cls;b.onpointerdown=e=>e.preventDefault();b.onclick=()=>fn(b);to.append(b);return b}
 const pick=(row,b)=>[...row.children].forEach(c=>c.setAttribute('aria-pressed',c===b));
 const restyle=()=>{if(box&&box.isConnected)box.restyle()};
@@ -512,16 +521,25 @@ langs.className='lang';pick(tabs,tabs.children[0]);symbols();
 const inks=row(ed),fonts=row(ed),sizes=row(ed),marks_=row(ed),linkbox=document.createElement('div');ed.append(linkbox);linkbox.id='lk';linkbox.hidden=true;inks.className='inks';fonts.className='g4';sizes.className='g3';marks_.className='g4';
 const live=()=>box&&box.isConnected?box:null,range_=b=>b.selectionStart<b.selectionEnd?[b.selectionStart,b.selectionEnd]:[0,b.value.length];
 [['B','b','Bold'],['I','i','Italic'],['U','u','Underline'],['S','s','Strikethrough']].forEach(([t,k,l])=>{const x=kbtn(marks_,t,()=>{const b=live();if(!b)return;const [a,z]=range_(b),on=!b.all(k,a,z);b.format({[k]:on?1:0},a,z)},'mk_'+k);x.title=l;x.setAttribute('aria-label',l)});
-let lt=0,lbox=null;
-const hide_=()=>{clearTimeout(lt);linkbox.hidden=true;linkbox.textContent='';if(lbox){lbox.keep=false;lbox=null}};
-linkbox.addEventListener('focusout',()=>setTimeout(()=>{const b=lbox;if(!b||linkbox.contains(document.activeElement))return;hide_();if(b.isConnected&&document.activeElement!==b)b.done_()}));
-const lb=kbtn(marks_,'',()=>{const b=live(),open_=!!lbox;hide_();if(open_){b&&b.focus();return}linkbox.hidden=false;
-if(!b||b.selectionStart===b.selectionEnd){linkbox.textContent='මුලින් වචන select කරන්න';lt=setTimeout(hide_,2200);return}
-const a=b.selectionStart,z=b.selectionEnd,i=document.createElement('input'),acts=document.createElement('div'),note_=document.createElement('small');b.keep=true;lbox=b;i.placeholder='https://…';i.setAttribute('aria-label','Link ලිපිනය');i.value=/^pot:/.test(b.linkAt(a))?'':b.linkAt(a)||'';
+let lt=0,lok=null,lbox=null,lclose=null,ldirty=()=>false,lfrom=null;
+document.body.append(linkbox);
+const hide_=()=>{clearTimeout(lt);linkbox.hidden=true;linkbox.textContent='';lclose=null;ldirty=()=>false;if(lbox){lbox.keep=false;lbox=null}};
+const seat=()=>{if(!lfrom)return;const w=linkbox.offsetWidth,h=linkbox.offsetHeight;linkbox.style.left=Math.max(8,Math.min(lfrom.left,innerWidth-w-8))+'px';linkbox.style.top=Math.max(8,lfrom.bottom+h+10>innerHeight?lfrom.top-h-10:lfrom.bottom+10)+'px'};
+// popup එකෙන් පිටත click: හිස් නම් වැහෙනවා; යමක් දාලා නම් හෙලවෙනවා
+['pointerdown','mousedown','click','dblclick','contextmenu'].forEach(type=>addEventListener(type,e=>{if(!lbox||linkbox.contains(e.target)||e.target===lb)return;
+if(ldirty()){e.preventDefault();e.stopImmediatePropagation();if(type==='pointerdown'||type==='contextmenu')linkbox.animate([0,-9,8,-6,4,0].map(x=>({transform:`translateX(${x}px)`})),{duration:380})}
+else if(type==='pointerdown'){const b=lbox;hide_();if(b.isConnected)b.done_()}},true));
+addEventListener('keydown',e=>{if(!lbox||e.isComposing||(e.key!=='Enter'&&e.key!=='Escape'))return;if(e.key==='Enter'&&linkbox.contains(e.target)&&e.target.tagName==='BUTTON'&&!e.target.closest('.unum'))return;e.preventDefault();e.stopImmediatePropagation();e.key==='Enter'?lok():lclose()},true);
+const lb=kbtn(marks_,'',()=>{const b=live();hide_();if(!b)return;lfrom=b.getBoundingClientRect();linkbox.hidden=false;
+if(b.selectionStart===b.selectionEnd){linkbox.textContent='මුලින් වචන select කරන්න';seat();lt=setTimeout(hide_,2200);return}
+const a=b.selectionStart,z=b.selectionEnd,was=b.linkAt(a)||'',i=document.createElement('input'),note_=document.createElement('small'),mid=document.createElement('div'),acts=document.createElement('div');let pick_=null;const lock=()=>{const web=!!i.value.trim(),book=!web&&!!pick_&&pick_.used();mid.inert=web;mid.classList.toggle('ulock',web);i.disabled=book;i.classList.toggle('ulock',book)};
+b.keep=true;lbox=b;i.placeholder='https://…';i.setAttribute('aria-label','Link ලිපිනය');i.value=/^pot:/.test(was)?'':was;const first=i.value;
 const close_=()=>{hide_();if(b.isConnected){b.focus();b.setSelectionRange(a,z);b.format({},a,z)}},set=u=>{b.format({l:u},a,z);close_()};
-const ok=()=>{let u=i.value.trim();if(!u)return;if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;if(!/^https?:\/\/[^\s]+$/i.test(u)){note_.textContent='http / https ලිපිනයක් දෙන්න';return}set(u)};
-i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')ok();if(e.key==='Escape')close_()};
-linkbox.append(i,acts,note_);kbtn(linkbox,'📖 පොතක පිටුවකට',x=>{x.remove();bookPicker(linkbox,set)});[['දාන්න',ok],['අයින්',()=>set('')],['✕',close_]].forEach(([t,f])=>kbtn(acts,t,f));i.focus()});
+const ok=()=>{let u=i.value.trim();if(pick_&&!u)return set(pick_());if(!u){note_.textContent='ලිපිනයක් හෝ පොතක පිටුවක් දෙන්න';return}if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;if(!/^https?:\/\/[^\s]+$/i.test(u)){note_.textContent='http / https ලිපිනයක් දෙන්න';return}set(u)};
+i.oninput=lock;lok=ok;
+const or_=document.createElement('p');or_.className='uor';or_.textContent='හෝ';linkbox.append(i,or_,mid,note_,acts);kbtn(mid,'📖 පොතක පිටුවකට',x=>{x.remove();pick_=bookPicker(mid,lock);seat()});
+kbtn(acts,'Save',ok,'udef');kbtn(acts,"Don't save",close_);if(was)kbtn(acts,'Link අයින්',()=>set(''));
+ldirty=()=>!!pick_||i.value.trim()!==first;lclose=close_;lock();seat();i.focus()});
 lb.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></svg>';
 lb.title='Link';lb.style.display='none';lb.setAttribute('aria-label','Link');
 // ලියා අවසන් link එකක් ඔබුවම
@@ -696,7 +714,7 @@ $('sheet').insertAdjacentHTML('beforeend','<section id="hlp" class="si" hidden><
 ['පොතේ මෙනුව','පාඩම් ව්‍යුහය, පිටු අංකය, රූල් වර්ගය, Design Book (නම, කවරය, A4/B5) සහ පොත වහන්න.'],
 ['වැරැද්දක් වුනොත්','පිටුවෙ උඩ තියෙන undo / redo ඊතල ඔබන්න.'],
 ['Save','සටහන් මේ browser එකේ save වෙනවා. වෙන PC එකකිනුත් ඕන නම් Profile එකෙන් login වෙලා Drive අවසරය දෙන්න.']
-].map(([h,t])=>'<article><h4>'+h+'</h4><p>'+t+'</p></article>').join('')+'<p><small>Version 19 · 2026-12-25</small></p></section>');
+].map(([h,t])=>'<article><h4>'+h+'</h4><p>'+t+'</p></article>').join('')+'<p><small>Version 22 · 2026-12-25</small></p></section>');
 const open_set=window.openSettings;window.openSettings=()=>{open_set();panel()};t.click()}
 const sizes=[...$('usz').querySelectorAll('button')],mark=()=>sizes.forEach(b=>b.setAttribute('aria-pressed',b.textContent===size));
 sizes.forEach(b=>b.onclick=()=>{size=b.textContent;mark();render()});
