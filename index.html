@@ -239,7 +239,7 @@ background:#2a1408}
 #gut{position:absolute;top:12px;bottom:22px;left:50%;width:70px;margin-left:-35px;pointer-events:none;background:linear-gradient(90deg,transparent,#5a381522 25%,#3d220c88 48%,#1d0e04cc 50%,#fff6 54%,#5a381522 75%,transparent)}
 #gut::after{content:'';position:absolute;left:34px;top:5%;bottom:5%;border-left:2px dashed #d9bf85}
 #side .step{display:flex;gap:4px}#side .step>button{padding:5px 6px;transition:transform .12s}#side .step>button:not([aria-label]){flex:1;min-width:0;padding:5px 2px}#side .step>button[aria-label]:hover{transform:translateY(-2px)}#side .step>input{flex:1;min-width:0;width:0;appearance:textfield;-moz-appearance:textfield}#side input::-webkit-inner-spin-button{-webkit-appearance:none}
-#set.design button[data-t],#set.design #usj,#set.design #usj+p,#set.design #usb>h3:first-of-type,#set:not(.design) #usz{display:none}
+#set.design button[data-t],#set.design #usj,#set.design #unote,#set.design #perm,#set.design #usb>h3:first-of-type,#set:not(.design) #usz{display:none}
 #side{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;gap:10px;width:140px}
 #side input{font:700 18px 'Gemunu Libre';width:100%;box-sizing:border-box;padding:5px;text-align:center;background:#e9d5a8;border:3px solid var(--ink);border-radius:4px}
 #bn{font-size:22px;text-align:center}
@@ -261,7 +261,13 @@ background:#2a1408}
 #hp canvas{width:100%;display:block;border:2px solid var(--ink);border-radius:3px}
 #kb{flex:0 1 auto;min-height:0;overflow:auto}#ed{flex:none}
 #rc button{font-size:15px;padding:2px 6px;min-width:33px;margin:2px;border-width:2px;box-shadow:0 2px 0 #0007}
-.tabs{border-bottom:3px solid var(--ink);margin:5px 0}
+.tabs{border-bottom:3px solid var(--ink);margin:5px 0;display:flex;justify-content:center}
+#rc .tabs button{font-size:14px;padding:2px 6px}
+#rc .lang{display:flex;justify-content:center;gap:16px}#rc .lang button,#rc .lang button[aria-pressed]{background:none;border:0;box-shadow:none;margin:0;padding:0 2px;color:var(--ink);font-size:16px;opacity:.55;border-bottom:2px solid transparent;border-radius:0}#rc .lang button[aria-pressed=true]{opacity:1;border-bottom-color:#8a4b12}
+#rc .inks{display:flex;justify-content:space-between}#rc .inks .dot{margin:0;width:22px;height:22px}
+#rc .g4,#rc .g3,#rc .g5{display:grid;gap:4px;margin-top:6px}#rc .g4{grid-template-columns:repeat(4,1fr)}#rc .g3{grid-template-columns:repeat(3,1fr)}#rc .g5{grid-template-columns:repeat(5,1fr)}
+#rc .g4 button,#rc .g3 button,#rc .g5 button{margin:0;min-width:0;width:100%;padding:2px 0;font-size:13px;white-space:nowrap;line-height:20px}#rc .g5 svg{vertical-align:middle}
+#lk{margin-top:6px;font-size:13px}#lk[hidden]{display:none}#lk div{display:flex;justify-content:center}
 #rc .tabs button{border-radius:14px 14px 0 0;margin:0 1px;box-shadow:none;border-bottom:0;padding:3px 7px}
 #rc .dot{width:24px;height:24px;min-width:0;border-radius:50%;padding:0}
 #rc .dot[aria-pressed=true]{box-shadow:0 0 0 3px #c89a48}
@@ -290,8 +296,8 @@ background:#2a1408}
 .ch>.n:only-child::after{display:none}
 body::after{content:'';position:fixed;inset:0;z-index:25;pointer-events:none;background:linear-gradient(90deg,#000b,#0000 15%,#0000 85%,#000b)}
 #tm .cr{display:inline-block;width:0;height:1em;vertical-align:-.15em;box-shadow:0 0 0 1px #3f2614;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-#ty::selection{background:transparent}
-#tm{position:absolute;white-space:pre;overflow:hidden;pointer-events:none;border:0!important;background:none!important}
+#ty::selection{background:transparent;color:transparent}
+#tm{position:absolute;z-index:3;white-space:pre;overflow:hidden;pointer-events:none;border:0!important;background:none!important}
 #ty::selection{color:transparent;background:#c89a4877}
 #ty{position:absolute;z-index:2;border:0;border-bottom:2px dashed #8a5a20;background:#fff3;padding:0;outline:0;font-family:'Noto Sans Sinhala',sans-serif}
 </style>
@@ -396,19 +402,19 @@ const m=document.createElement('div');m.id='tm';let prev=value;q.cc=q.cc||Array(
 const paint=()=>{const v=b.value;if(v!==prev){let a=0,z=0;while(a<v.length&&v[a]===prev[a])a++;while(z<Math.min(v.length,prev.length)-a&&v[v.length-1-z]===prev[prev.length-1-z])z++;
 q.cc=[...q.cc.slice(0,a),...Array(v.length-a-z).fill(a?plain(q.cc[a-1]):null),...q.cc.slice(prev.length-z)];prev=v}
 m.textContent='';const A=b.selectionStart,Z=b.selectionEnd,W=P.d.offsetWidth,cut=[...new Set([0,v.length,A,Z,...runs(q,v).map(r=>r[2])])].sort((x,y)=>x-y),caret=()=>{const c=document.createElement('i');c.className='cr';m.append(c)};
-cut.forEach((i,n)=>{if(i===A&&A===Z&&document.activeElement===b)caret();const j=cut[n+1];if(j===undefined)return;const e=document.createElement('span'),y=sty(q,i);e.textContent=v.slice(i,j);e.style.font=fontOf(q,y,W);e.style.color=y.l?LINK:y.c||q.c;e.style.textDecorationLine=[(y.u||y.l)&&'underline',y.s&&'line-through'].filter(Boolean).join(' ')||'none';e.style.textDecorationThickness=y.l?'1px':'2px';if(i>=A&&j<=Z)e.style.background='#c89a4877';m.append(e)})};
+cut.forEach((i,n)=>{if(i===A&&A===Z&&document.activeElement===b)caret();const j=cut[n+1];if(j===undefined)return;const e=document.createElement('span'),y=sty(q,i);e.textContent=v.slice(i,j);e.style.font=fontOf(q,y,W);e.style.color=y.l?LINK:y.c||q.c;e.style.textDecorationLine=[(y.u||y.l)&&'underline',y.s&&'line-through'].filter(Boolean).join(' ')||'none';e.style.textDecorationThickness=y.l?'1px':'2px';if(i>=A&&j<=Z)e.style.background='#c8842ea0';m.append(e)})};
 const look=()=>{Object.assign(b.style,{left:(q.a?0:q.x*W)+'px',width:(q.a?q.x*W:(right(q.n,q.y,q.x)-q.x)*W)+'px',top:(q.y-q.u)*W+'px',height:q.u*W+'px',font:font(q,W),color:q.c,textAlign:q.a?'right':'left'});m.style.cssText=b.style.cssText;m.style.lineHeight=b.style.height;b.style.color='transparent';b.style.caretColor='transparent';paint()};
-look();P.d.append(m,b);b.focus();b.q=q;let done=false,locked=false;
+look();P.d.append(m,b);b.focus();b.q=q;let done=false,locked=false,word_=null;
 b.format=(o,a=b.selectionStart,z=b.selectionEnd)=>{paint();for(let k=a;k<z;k++)q.cc[k]={...sty(q,k),...o};paint();flow()};b.all=(k,a,z)=>{paint();for(let i=a;i<z;i++)if(!sty(q,i)[k])return false;return true};b.linkAt=i=>sty(q,i).l;b.colour=c=>b.format({c});
 const held=()=>locked&&b.selectionStart<b.selectionEnd;b.held=held;
 // අකුරෙන් අකුර select කිරීම
 const at_=cx=>{const r=P.d.getBoundingClientRect(),v=b.value,x=(cx-r.left)/r.width-(q.a?q.x-width(v,q):q.x);let best=0,d=Math.abs(x),p='';for(const {segment} of new Intl.Segmenter().segment(v)){p+=segment;const e=Math.abs(width(p,q)-x);if(e<d){d=e;best=p.length}}return best};
 b.drag=(cx,dbl,from)=>{const a=from??at_(cx);locked=false;b.setSelectionRange(a,a);paint();let moved=false;
-const move=ev=>{if(!b.isConnected)return;const i=at_(ev.clientX);moved=moved||i!==a;b.setSelectionRange(Math.min(a,i),Math.max(a,i),i<a?'backward':'forward');paint()},up=()=>{removeEventListener('mousemove',move);locked=dbl&&moved};
+const move=ev=>{if(!b.isConnected)return;const i=at_(ev.clientX);moved=moved||i!==a;b.setSelectionRange(Math.min(a,i),Math.max(a,i),i<a?'backward':'forward');paint()},up=()=>{removeEventListener('mousemove',move);locked=dbl&&moved;word_=null;if(dbl&&!moved&&b.isConnected){const m=[...b.value.matchAll(/\S+/g)].find(m=>a>=m.index&&a<=m.index+m[0].length);if(m){b.setSelectionRange(m.index,m.index+m[0].length);locked=true;word_=a;paint()}}};
 addEventListener('mousemove',move);addEventListener('mouseup',up,{once:true})};
 b.onmousedown=ev=>{ev.preventDefault();ev.stopPropagation();b.focus();if(b.value)b.drag(ev.clientX,ev.detail>=2,ev.shiftKey?b.selectionStart:undefined)};
 b.addEventListener('beforeinput',ev=>{if(held())ev.preventDefault()});b.oncut=ev=>{if(held())ev.preventDefault()};
-b.addEventListener('keydown',ev=>{if(/^(Arrow|Home|End)/.test(ev.key))locked=false;setTimeout(()=>b.isConnected&&paint())});b.addEventListener('keyup',()=>paint());
+b.addEventListener('keydown',ev=>{if(/^(Arrow|Home|End)/.test(ev.key))locked=false;if(word_!==null&&locked&&(ev.key==='Backspace'||ev.key==='Delete')){b.setSelectionRange(word_,word_);locked=false;word_=null}setTimeout(()=>b.isConnected&&paint())});b.addEventListener('keyup',()=>paint());
 const end=keep=>{if(done)return false;done=true;paint();if(keep)put(q,b.value);b.remove();m.remove();save();render();return true};
 b.restyle=()=>{q.c=tool.c;q.f=st.f;q.z=st.z;look();flow()};
 const flow=()=>{if(q.a){while(b.value&&width(b.value,q)>q.x)b.value=b.value.slice(0,-1);return}
@@ -422,7 +428,8 @@ b.onkeydown=ev=>{if(ev.isComposing)return;if(ev.key===' ')word();if(ev.key==='En
 b.onpointerdown=ev=>ev.stopPropagation();b.ondblclick=ev=>{ev.stopPropagation();if(!b.value){end(false);type(P,ev)}}}
 function type(P,e){if(tool.k!=='txt'||busy)return;const r=P.d.getBoundingClientRect(),u=unit(),W=r.width,x=(e.clientX-r.left)/W,n=at+P.i;
 const y=Math.min(maxLine(),Math.max(3,Math.ceil((e.clientY-r.top)/W/u)))*u,L=list(P.i);
-const old=L.findIndex(o=>{if(o.k!=='txt'||Math.abs(o.p[0][1]-y)>u/2)return false;const w=width(o.t,o),a=o.a?o.p[0][0]-w:o.p[0][0];return x>=a&&x<=a+w});
+const py=(e.clientY-r.top)/W,over=(o,m)=>{if(o.k!=='txt')return false;const w=width(o.t,o),a=o.a?o.p[0][0]-w:o.p[0][0];return x>=a-m&&x<=a+w+m};
+let old=L.findIndex(o=>over(o,u*.6)&&Math.abs(o.p[0][1]-y)<u/2);if(old<0)old=L.findIndex(o=>over(o,u*.6)&&py>o.p[0][1]-u*1.25&&py<o.p[0][1]+u*.4);
 if(old>=0){const o=L.splice(old,1)[0];render();open_({n,y:o.p[0][1],x:o.p[0][0],u:o.u,c:o.c,cc:o.cc&&[...o.cc],f:o.f||0,z:o.z||.76,a:o.a},o.t);return}
 const margin=x<MX,spot=n+':'+y,free=last===spot||onLine(n,y).some(o=>!o.a);last=spot;
 open_({n,y,u,c:tool.c,f:st.f,z:st.z,a:margin?1:0,x:margin?MX-.012:free?Math.min(.9,Math.max(MX+.012,x)):MX+.012},'')}
@@ -450,17 +457,21 @@ const langs=row(kb),tabs=row(kb),grid=row(kb);tabs.className='tabs';
 const SETS=[['Maths','+ − × ÷ = ≠ ≈ ≤ ≥ ± √ ∛ ∫ ∑ ∞ π θ ° ∠ ⊥ ∥ ∴ ∵ ∈ ∪ ∩ ⇒ ⇔ ½ ² ³ ⁿ'],['Physics','α β γ λ μ ρ σ τ φ ω Δ Ω ε η ν ∝ · ⁻ ¹ ² ₀ ₁ ₂ ½'],['Chem','→ ⇌ ↑ ↓ ⁺ ⁻ ₂ ₃ ₄ ₅ ₆ ℃ Δ • ≡']];
 function symbols(){grid.textContent='';SETS[tab][1].split(' ').forEach(ch=>kbtn(grid,ch,()=>{const a=document.activeElement;if(a&&a.id==='ty'&&!a.held()){a.setRangeText(ch,a.selectionStart,a.selectionEnd,'end');a.oninput({})}}))}
 SETS.forEach(([n],i)=>kbtn(tabs,n,b=>{tab=i;pick(tabs,b);symbols()}));
-pick(langs,langs.children[0]);pick(tabs,tabs.children[0]);symbols();
-const inks=row(ed),fonts=row(ed),sizes=row(ed),marks_=row(ed),linkbox=document.createElement('div');ed.append(linkbox);linkbox.id='lk';linkbox.hidden=true;
+langs.className='lang';pick(langs,langs.children[0]);pick(tabs,tabs.children[0]);symbols();
+const inks=row(ed),fonts=row(ed),sizes=row(ed),marks_=row(ed),linkbox=document.createElement('div');ed.append(linkbox);linkbox.id='lk';linkbox.hidden=true;inks.className='inks';fonts.className='g4';sizes.className='g3';marks_.className='g5';
 const live=()=>box&&box.isConnected?box:null,range_=b=>b.selectionStart<b.selectionEnd?[b.selectionStart,b.selectionEnd]:[0,b.value.length];
 [['B','b','Bold'],['I','i','Italic'],['U','u','Underline'],['S','s','Strikethrough']].forEach(([t,k,l])=>{const x=kbtn(marks_,t,()=>{const b=live();if(!b)return;const [a,z]=range_(b),on=!b.all(k,a,z);b.format({[k]:on?1:0},a,z)},'mk_'+k);x.title=l;x.setAttribute('aria-label',l)});
-const lb=kbtn(marks_,'🔗',()=>{const b=live();linkbox.hidden=false;linkbox.textContent='';
-if(!b||b.selectionStart===b.selectionEnd){linkbox.textContent='මුලින් link කරන වචන select කරන්න.';return}
-const a=b.selectionStart,z=b.selectionEnd,i=document.createElement('input'),note_=document.createElement('small');b.keep=true;i.placeholder='https://…';i.setAttribute('aria-label','Link ලිපිනය');i.value=b.linkAt(a)||'';
-const close_=()=>{linkbox.hidden=true;b.keep=false;if(b.isConnected){b.focus();b.setSelectionRange(a,z);b.format({},a,z)}},set=u=>{b.format({l:u},a,z);close_()};
-const ok=()=>{let u=i.value.trim();if(!u)return;if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;if(!/^https?:\/\/[^\s]+$/i.test(u)){note_.textContent='http හෝ https ලිපිනයක් දෙන්න.';return}set(u)};
+let lt=0,lbox=null;
+const hide_=()=>{clearTimeout(lt);linkbox.hidden=true;linkbox.textContent='';if(lbox){lbox.keep=false;lbox=null}};
+linkbox.addEventListener('focusout',()=>setTimeout(()=>{const b=lbox;if(!b||linkbox.contains(document.activeElement))return;hide_();if(b.isConnected&&document.activeElement!==b)b.done_()}));
+const lb=kbtn(marks_,'',()=>{const b=live(),open_=!!lbox;hide_();if(open_){b&&b.focus();return}linkbox.hidden=false;
+if(!b||b.selectionStart===b.selectionEnd){linkbox.textContent='මුලින් වචන select කරන්න';lt=setTimeout(hide_,2200);return}
+const a=b.selectionStart,z=b.selectionEnd,i=document.createElement('input'),acts=document.createElement('div'),note_=document.createElement('small');b.keep=true;lbox=b;i.placeholder='https://…';i.setAttribute('aria-label','Link ලිපිනය');i.value=b.linkAt(a)||'';
+const close_=()=>{hide_();if(b.isConnected){b.focus();b.setSelectionRange(a,z);b.format({},a,z)}},set=u=>{b.format({l:u},a,z);close_()};
+const ok=()=>{let u=i.value.trim();if(!u)return;if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;if(!/^https?:\/\/[^\s]+$/i.test(u)){note_.textContent='http / https ලිපිනයක් දෙන්න';return}set(u)};
 i.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')ok();if(e.key==='Escape')close_()};
-linkbox.append(i);[['දාන්න',ok],['link අයින් කරන්න',()=>set('')],['නවත්වන්න',close_]].forEach(([t,f])=>{const x=document.createElement('button');x.textContent=t;x.onclick=f;linkbox.append(x)});linkbox.append(note_);i.focus()});
+linkbox.append(i,acts,note_);[['දාන්න',ok],['අයින්',()=>set('')],['✕',close_]].forEach(([t,f])=>kbtn(acts,t,f));i.focus()});
+lb.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></svg>';
 lb.title='Link';lb.setAttribute('aria-label','Link');
 // ලියා අවසන් link එකක් ඔබුවම
 const linkHit=(P,e)=>{const r=P.d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,line=Math.ceil((e.clientY-r.top)/r.width/unit());
@@ -520,7 +531,7 @@ async function pdfBlob(f){let b=await idb('readonly',x=>x.get(f.id));if(b)return
 async function pdfOpen(f,fail,download){try{const u=URL.createObjectURL(new Blob([await pdfBlob(f)],{type:'application/pdf'}));
 if(download){const a=document.createElement('a');a.href=u;a.download=f.n;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);return}
 const v=mk(document.body,'div','');v.id='pv';const h=mk(v,'div',''),shut_=()=>{v.remove();URL.revokeObjectURL(u);removeEventListener('keydown',esc,true)},esc=e=>{if(e.key==='Escape'){e.stopPropagation();shut_()}};mk(h,'span',f.n+(f.a>1?' · පිටුව '+f.a:''));mk(h,'button','වහන්න',shut_);addEventListener('keydown',esc,true);
-const i=mk(v,'iframe','');i.title=f.n;i.src=u+'#page='+(f.a||1)}catch(e){fail('PDF එක මේ browser එකේ නෑ. Drive එකට save කලා නම් සැකසුම් → අවසර වලින් login වෙලා අවසරය දෙන්න.')}}
+const i=mk(v,'iframe','');i.title=f.n;i.src=u+'#page='+(f.a||1)}catch(e){fail('PDF එක මේ browser එකේ නෑ. Drive එකට save කලා නම් සැකසුම් → Profile වලින් login වෙලා අවසරය දෙන්න.')}}
 function pdfRow(o,msg){$('pr')&&$('pr').remove();const r=mk($('te'),'div','');r.id='pr';const note_=mk(r,'small',msg||'');note_.setAttribute('role','status');const say_=t=>note_.textContent=t;
 if(o.pdf){const f=o.pdf;mk(r,'span','📕 '+f.n+(f.d?' (Drive ✓)':' (මේ browser එකේ විතරයි)'));
 [['පිටුව','a'],['දක්වා','z']].forEach(([t,k])=>{const i=mk(mk(r,'label',t+' '),'input','');i.type='number';i.min=1;i.value=f[k]||'';i.style.width='70px';i.oninput=()=>{f[k]=Math.max(0,Math.floor(+i.value))||0;save()}});
@@ -601,7 +612,7 @@ let preview=()=>{};
 addEventListener('DOMContentLoaded',()=>{
 $('sheet').insertAdjacentHTML('beforeend','<section id="usb" class="si" hidden><h3>විෂය තේරීම</h3><div id="usj"></div><p><small>විෂය මාරු කලාට සටහන් මැකෙන්නෙ නෑ. ආයෙ තේරුවම ඒවා එනවා. ICT ගන්න පුලුවන් එක තැනකින් විතරයි.</small></p><h3>පොත් නම සහ කවරය</h3><div id="ube"><div><label>පොත <select id="ubs"></select></label><label>නම <input id="ubt" maxlength="30"></label><p><button id="ubp">photo / art එකක් දාන්න</button> <button id="ubx">photo අයින් කරන්න</button></p><div id="usz">පිටු ප්‍රමාණය: <button>A4</button> <button>B5</button></div><div class="ar">අපේ art: <span id="ua"></span></div><div class="sl">ප්‍රමාණය <input id="ubz" type="range" min="1" max="100" aria-label="ප්‍රමාණය"><output id="uzn"></output><button id="uzr" title="මුල් ගාන" aria-label="ප්‍රමාණය මුල් ගානට">↺</button></div><div class="sl">උස <input id="uby" type="range" min="0" max="100" aria-label="උස"><output id="uyn"></output><button id="uyr" title="මුල් ගාන" aria-label="උස මුල් ගානට">↺</button></div><small id="ubm" role="status"></small><input id="ubf" type="file" accept="image/png,image/webp,image/jpeg" hidden></div><canvas id="ubv" width="300" height="424" aria-label="කවරයේ පෙරදසුන"></canvas></div></section>');
 document.querySelector('#set [data-x]').insertAdjacentHTML('beforebegin','<button data-t="usb" aria-pressed="false">Profile</button>');
-document.head.insertAdjacentHTML('beforeend','<style>#ube{display:flex;gap:22px;align-items:flex-start}#ube>div{flex:1}#ube label{display:block;margin:0 0 8px}#ube select,#ubt{font:inherit;padding:3px 6px;border:2px solid var(--ink);border-radius:3px;background:#fbf3d9;color:var(--ink)}#ube input[type=range]{width:70%;vertical-align:middle;accent-color:#8a4b12}#ubv{width:210px;border:6px solid #4d1c15;border-radius:6px;background:#4d1c15}#usj button:disabled{opacity:.4}#usz{margin:0 0 20px}#set:not(.design) #ube,#set:not(.design) #usb>h3:nth-of-type(2),#set.design #pf,#set.design #nl,#set.design #e2,#pf:not([hidden])+#nl{display:none}#usb #pf{margin:0 0 16px;align-items:center}#usb #ph{width:92px;height:92px;flex:none}#usb #pf>div{height:92px;gap:2px}#em{font:15px/1.4 "Abhaya Libre",serif;color:var(--ink);letter-spacing:.3px}#ed .mk_b{font-weight:800}#ed .mk_i{font-style:italic}#ed .mk_u{text-decoration:underline}#ed .mk_s{text-decoration:line-through}#lk{display:flex;flex-direction:column;gap:5px;margin-top:6px}#lk input{width:100%;box-sizing:border-box;font:14px sans-serif;padding:4px;border:2px solid var(--ink);border-radius:3px}.ar{display:flex;align-items:center;gap:8px;margin:0 0 10px}#ua button{padding:3px;margin:0 6px 8px 0;vertical-align:middle;background:#4d1c15!important}#ua button[aria-pressed=true]{outline:3px solid #e0a63a}#ua img{display:block;height:74px;width:54px;object-fit:contain}.sl{display:flex;align-items:center;gap:8px;margin:0 0 8px}.sl input{flex:1}.sl output{width:2.4em;text-align:right}#set .sl button{padding:0 7px;color:#6b3716;font:700 20px serif}#usj p{display:flex;gap:8px;margin:6px 0}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>#ube{display:flex;gap:22px;align-items:flex-start}#ube>div{flex:1}#ube label{display:block;margin:0 0 8px}#ube select,#ubt{font:inherit;padding:3px 6px;border:2px solid var(--ink);border-radius:3px;background:#fbf3d9;color:var(--ink)}#ube input[type=range]{width:70%;vertical-align:middle;accent-color:#8a4b12}#ubv{width:210px;border:6px solid #4d1c15;border-radius:6px;background:#4d1c15}#usj button:disabled{opacity:.4}#usz{margin:0 0 20px}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,#cr{-webkit-user-select:text;user-select:text}#set:not(.design) #ube,#set:not(.design) #usb>h3:nth-of-type(2),#set.design #pf,#set.design #e2{display:none}#perm{margin-top:22px}#usb #pf{margin:0 0 16px;align-items:center}#usb #ph{width:92px;height:92px;flex:none}#usb #pf>div{height:92px;gap:2px}#em{font:15px/1.4 "Abhaya Libre",serif;color:var(--ink);letter-spacing:.3px}#ed .mk_b{font-weight:800}#ed .mk_i{font-style:italic}#ed .mk_u{text-decoration:underline}#ed .mk_s{text-decoration:line-through}#lk input{width:100%;box-sizing:border-box;font:14px sans-serif;padding:4px;border:2px solid var(--ink);border-radius:3px}.ar{display:flex;align-items:center;gap:8px;margin:0 0 10px}#ua button{padding:3px;margin:0 6px 8px 0;vertical-align:middle;background:#4d1c15!important}#ua button[aria-pressed=true]{outline:3px solid #e0a63a}#ua img{display:block;height:74px;width:54px;object-fit:contain}.sl{display:flex;align-items:center;gap:8px;margin:0 0 8px}.sl input{flex:1}.sl output{width:2.4em;text-align:right}#set .sl button{padding:0 7px;color:#6b3716;font:700 20px serif}#usj p{display:flex;gap:8px;margin:6px 0}</style>');
 preview=function(){const k=$('ubs').value;if(!k)return;const g=$('ubv').getContext('2d');g.fillStyle='#4d1c15';g.fillRect(0,0,300,424);g.strokeStyle='#c89a48';g.lineWidth=2;g.strokeRect(15,15,270,394);coverArt(g,300,424,k)};
 const nums=()=>{$('uzn').textContent=$('ubz').value;$('uyn').textContent=$('uby').value};
 function fields(){const k=$('ubs').value,m=meta(k);$('ubt').value=m.n||'';$('ubt').placeholder=k;const [z,y]=pos(m);$('ubz').value=Math.round(z*100);$('uby').value=Math.round(y*100);nums();$('uzr').disabled=$('uyr').disabled=!m.img;
@@ -616,7 +627,20 @@ $('ubf').onchange=()=>{const f=$('ubf').files[0];$('ubf').value='';if(!f)return;
 im.onerror=()=>{URL.revokeObjectURL(u);$('ubm').textContent='මේ file එක පින්තූරයක් විදිහට කියවන්න බැරි වුනා.'};im.src=u};
 document.querySelector('#set [data-t="usb"]').addEventListener('click',panel);
 {const t=document.querySelector('#set [data-t="usb"]');document.querySelector('#set [data-t="ab"]').before(t);
-$('usb').prepend($('pf'));$('pf').insertAdjacentHTML('afterend','<p id="nl">Profile එක පේන්න login වෙන්න. <button data-go="pm">අවසර වලට යන්න</button></p><small id="e2" role="status"></small>');
+$('usb').prepend($('pf'));$('pf').insertAdjacentHTML('afterend','<small id="e2" role="status"></small>');
+const perm=document.createElement('div');perm.id='perm';perm.append(...$('pm').childNodes);$('usb').append(perm);
+const un=$('usj').nextElementSibling;un.id='unote';$('usj').before(un);
+document.querySelector('#set [data-x]').insertAdjacentHTML('beforebegin','<button data-t="hlp" aria-pressed="false">Help</button>');
+$('sheet').insertAdjacentHTML('beforeend','<section id="hlp" class="si" hidden><h3>Help</h3>'+[
+['පොතක් අරින්න','රාක්කෙ විෂය පොතක් එක පාරක් ඔබන්න, පොත එලියට එයි. ආයෙ ඔබුවම ඇරේ.'],
+['Setting (දැති රෝද)','Profile එක, විෂය තේරීම, Google login සහ Drive අවසරය.'],
+['පසුබිම් සංගීතය','ඉටිපන්දම යට තියෙන ♪ label එක ඔබලා දාන්න හෝ නවත්තන්න.'],
+['ලාංඡනය සහ ප්ලාස්කු','ඔබුවම විස්තර පේනවා.'],
+['ලියන්න','පොත ඇතුලෙ දකුණු යටින් මෙවලමක් තෝරන්න. ඩිජිටල් පෑනෙන් ලියන්න ඕන තැන double-click කරන්න.'],
+['පොතේ මෙනුව','පාඩම් ව්‍යුහය, පිටු අංකය, රූල් වර්ගය, Design Book (නම, කවරය, A4/B5) සහ පොත වහන්න.'],
+['වැරැද්දක් වුනොත්','පිටුවෙ උඩ තියෙන undo / redo ඊතල ඔබන්න.'],
+['Save','සටහන් මේ browser එකේ save වෙනවා. වෙන PC එකකිනුත් ඕන නම් Profile එකෙන් login වෙලා Drive අවසරය දෙන්න.']
+].map(([h,t])=>'<article><h4>'+h+'</h4><p>'+t+'</p></article>').join('')+'<p><small>Version 13 · 2026-12-25</small></p></section>');
 const open_set=window.openSettings;window.openSettings=()=>{open_set();panel()};t.click()}
 const sizes=[...$('usz').querySelectorAll('button')],mark=()=>sizes.forEach(b=>b.setAttribute('aria-pressed',b.textContent===size));
 sizes.forEach(b=>b.onclick=()=>{size=b.textContent;mark();render()});
@@ -673,7 +697,7 @@ b.style.display='none';window.toggleSound=()=>{b.onclick();return on};
 @media (prefers-reduced-motion:reduce){#set[open]{animation:none}}
 </style>
 <dialog id="set" aria-label="සැකසුම්">
-<header><img id="slogo" alt="ලෝගෝව" width="52" height="52"><h2>සැකසුම්</h2><button data-t="ab" aria-pressed="true">අපි ගැන</button><button data-t="cd" aria-pressed="false">Credits</button><button data-t="pm" aria-pressed="false">අවසර</button><button data-t="sc" aria-pressed="false">ආරක්ෂාව</button><button data-x aria-label="වහන්න">✕</button></header>
+<header><img id="slogo" alt="ලෝගෝව" width="52" height="52"><h2>සැකසුම්</h2><button data-t="ab" aria-pressed="true">අපි ගැන</button><button data-t="cd" aria-pressed="false">Credits</button><button data-t="sc" aria-pressed="false">ආරක්ෂාව</button><button data-x aria-label="වහන්න">✕</button></header>
 <div id="sheet">
 <section id="ab">
 <h3>අපි ගැන</h3>
@@ -761,7 +785,7 @@ $('nm').onkeydown=e=>{if(e.key==='Enter')$('nm').blur()};
 const show=()=>{if(!user)token=null;$('dr').textContent=token?'Drive auto-save: ක්‍රියාත්මකයි ✓':'Drive අවසරය දෙන්න';card();$('in').textContent=user?'Logout ('+mask(user.email)+')':'Google එකෙන් login වෙන්න';$('in').disabled=$('dr').disabled=!auth};
 if(!CONFIG){$('in').disabled=$('dr').disabled=true;say('Login තාම සම්බන්ධ කරලා නෑ.');return}
 show();
-Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js')]).then(([app,m])=>{A=m;auth=m.getAuth(app.initializeApp(CONFIG));m.onAuthStateChanged(auth,u=>{user=u;show();if(u&&!token&&ls('potbase:'+u.uid))note('Drive auto-save නැවතිලා. සැකසුම් → අවසර වලින් ආයෙ අවසර දෙන්න.')})}).catch(()=>say('Login කොටස load වුනේ නෑ. Internet එක බලලා page එක refresh කරන්න.','e1',true));
+Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js')]).then(([app,m])=>{A=m;auth=m.getAuth(app.initializeApp(CONFIG));m.onAuthStateChanged(auth,u=>{user=u;show();if(u&&!token&&ls('potbase:'+u.uid))note('Drive auto-save නැවතිලා. සැකසුම් → Profile වලින් ආයෙ අවසර දෙන්න.')})}).catch(()=>say('Login කොටස load වුනේ නෑ. Internet එක බලලා page එක refresh කරන්න.','e1',true));
 // Drive auto-save: මේ browser එක, Drive file එක සහ අන්තිමට sync වුන තත්වය තුනම සසඳලා එකතු කරනවා
 let busy=false,lastSent='',lastCheck=0,ownerAsked=false;
 const FILE='pothkamare-save.json',API='https://www.googleapis.com/drive/v3/files',UP='https://www.googleapis.com/upload/drive/v3/files';
@@ -785,7 +809,7 @@ const text=JSON.stringify(out);
 if(!remote)await create(FILE,text);else if(!same(out,remote)){await call(UP+'/'+found.id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:text})}
 ls('potbase:'+uid,text);ls('potowner',uid);lastSent=JSON.stringify(local(uid));lastCheck=Date.now();
 note(clash?'Drive එකට save වුනා. ගැටුනු පරණ පිටපත වෙනම file එකක තියෙනවා.':'Drive එකට save වුනා ✓')}
-catch(e){if(e.status===401||e.status===403){token=null;show();note(e.status===401?'Drive අවසරය කල් ඉකුත් වුනා. සැකසුම් → අවසර වලින් ආයෙ දෙන්න.':'Drive අවසරය මදි. ආයෙ අවසර දීලා Drive කොටුවට ටික් කරන්න.')}else note('Drive එකට save වුනේ නෑ. ආයෙ උත්සාහ කරනවා.')}
+catch(e){if(e.status===401||e.status===403){token=null;show();note(e.status===401?'Drive අවසරය කල් ඉකුත් වුනා. සැකසුම් → Profile වලින් ආයෙ දෙන්න.':'Drive අවසරය මදි. ආයෙ අවසර දීලා Drive කොටුවට ටික් කරන්න.')}else note('Drive එකට save වුනේ නෑ. ආයෙ උත්සාහ කරනවා.')}
 finally{busy=false}};
 setInterval(()=>{if(token&&user&&(JSON.stringify(local(user.uid))!==lastSent||Date.now()-lastCheck>60000))sync()},6000);
 const startDrive=t=>{const o=ls('potowner');if(o&&o!==user.uid&&!ownerAsked){ownerAsked=true;say('මේ browser එකේ සටහන් වෙන ගිණුමකින් save වුන ඒවා. මේ ගිණුමටත් එකතු කරන්න නම් ආයෙ ඔබන්න.','e2');return}token=t;lastSent='';show();sync()};
