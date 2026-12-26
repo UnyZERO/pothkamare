@@ -653,16 +653,18 @@ function rows(c){const p=c.getContext('2d').getImageData(0,0,c.width,c.height).d
 const rawPage=async(f,no)=>{const F=frame(),key=[f.id,no,Math.round(F.w),Math.round(F.h)].join();if(!shots.has(key)){const r=await shoot(f,no,F.w,F.h);shots.set(key,r);if(shots.size>16)shots.delete(shots.keys().next().value)}return shots.get(key)};
 function pdfPaint(P,o){const n=P.i+1,tok=P.tok=(P.tok||0)+1;P.pdfc&&P.pdfc.remove();P.pdfc=null;if(P.clean){drawBg(P);P.clean=0}if(!o)return;const f=o.pdf,no=(f.a||1)+(n-o.a);if(f.use===0||(f.z&&no>f.z))return;
 if(f.use===undefined){const last=o.z||o.a+(f.z?f.z-(f.a||1):300),noted=Object.keys(data).some(k=>{const [b,i]=k.split('|');return b===name&&+i+1>=o.a&&+i+1<=last&&data[k].length});if(noted)return askUse(f);f.use=1;save()}
-rawPage(f,no).then(r=>{if(!r||P.tok!==tok||P.i+1!==n)return;const F=frame(),m=compose(r,(f.ed||{})[no]||{},F.w,F.h),c=m.c;c.className='updf';c.dataset.i=P.i;Object.assign(c.style,{position:'absolute',left:F.x+'px',top:F.y+'px',width:F.w+'px',height:F.h+'px',pointerEvents:'none',mixBlendMode:'multiply'});P.d.insertBefore(c,P.ink);P.pdfc=c;
+rawPage(f,no).then(r=>{if(!r||P.tok!==tok||P.i+1!==n)return;const F=frame(),m=compose(r,(f.ed||{})[no]||f.pre||{},F.w,F.h),c=m.c;c.className='updf';c.dataset.i=P.i;Object.assign(c.style,{position:'absolute',left:F.x+'px',top:F.y+'px',width:F.w+'px',height:F.h+'px',pointerEvents:'none',mixBlendMode:'multiply'});P.d.insertBefore(c,P.ink);P.pdfc=c;
 const y=f.clean&&rows(c);if(y){const k=P.bg.width/F.W;drawBg(P,[(F.y+y[0]/m.d-4)*k,(F.y+y[1]/m.d+4)*k]);P.clean=1}}).catch(()=>{const t=P.tok===tok&&P.d.querySelector('.utabs button');if(t)t.textContent='PDF එක පෙන්නන්න බැරි වුනා'})}
 function askUse(f){if($('uask')||$('pv'))return;const d=mk(document.body,'div','');d.id='uask';const c=mk(d,'div','');mk(c,'p','ඒ පිටුවල යමක් ලියා ඇත. ඔබට විශ්වාසද?');const go_=v=>{f.use=v;save();d.remove();pdfTabs()};mk(c,'button','Yes',()=>go_(1)).focus();mk(c,'button','No',()=>go_(0))}
 // PDF කවුලුවේ Edit: මකනය, ඇදලා තැන වෙනස් කිරීම, ප්‍රමාණය
 function pdfEditor(v,f){const box_=mk(v,'div','');box_.className='ued';const bar=mk(box_,'div',''),cv=mk(box_,'canvas',''),F=frame(),fit=Math.min((innerHeight-190)/F.h,1.4),g=cv.getContext('2d');let no=f.a||1,tool='erase',r=null,m,drag=null;
-const ed=()=>((f.ed||(f.ed={}))[no]||(f.ed[no]={e:[]}));cv.width=F.w*2;cv.height=F.h*2;cv.style.width=F.w*fit+'px';cv.style.height=F.h*fit+'px';
+const ed=()=>((f.ed||(f.ed={}))[no]||(f.ed[no]=JSON.parse(JSON.stringify(f.pre||{e:[]}))));cv.width=F.w*2;cv.height=F.h*2;cv.style.width=F.w*fit+'px';cv.style.height=F.h*fit+'px';
 const show=()=>{g.clearRect(0,0,cv.width,cv.height);if(!r)return;m=compose(r,ed(),F.w,F.h);g.globalCompositeOperation='source-over';g.fillStyle='#f1e3bb';g.fillRect(0,0,cv.width,cv.height);g.globalCompositeOperation='multiply';g.drawImage(m.c,0,0,cv.width,cv.height)};
 const b1=mk(bar,'button','⌫ මකනය',()=>pick_('erase')),b2=mk(bar,'button','✥ හසුරුවන්න',()=>pick_('move')),pick_=t=>{tool=t;b1.classList.toggle('on',t==='erase');b2.classList.toggle('on',t==='move');cv.style.cursor=t==='move'?'move':'crosshair'};
 const slide=(t,min,max,val)=>{const i=mk(mk(bar,'label',t+' '),'input','');i.type='range';i.min=min;i.max=max;i.value=val;return i},rad=slide('මකනයේ size',1,10,3),sc=slide('PDF size',40,200,100);sc.oninput=()=>{ed().s=sc.value/100;show()};sc.onchange=()=>save();
-mk(bar,'button','↶ අවසන් මැකීම',()=>{ed().e.pop();save();show()});mk(bar,'button','මුල් තත්වය',()=>{delete f.ed[no];sc.value=100;save();show()});
+mk(bar,'button','↶ අවසන් මැකීම',()=>{ed().e.pop();save();show()});mk(bar,'button','මුල් තත්වය',()=>{if(f.pre)f.ed[no]={e:[]};else delete f.ed[no];sc.value=100;save();show()});
+let sure=0;const all_=mk(bar,'button','⧉ Set for all',()=>{const now=JSON.stringify(ed()),other=Object.entries(f.ed).some(([k,v])=>+k!==no&&(v.e&&v.e.length||v.x||v.y||(v.s&&v.s!==1))&&JSON.stringify(v)!==now);
+if(other&&!sure){sure=1;all_.textContent='අනිත් පිටු වල වෙනස්කම් මාරු වෙනවා. ආයෙ ඔබන්න';return}f.pre=JSON.parse(now);f.ed={};sure=0;save();all_.textContent='✓ හැම පිටුවටම දැම්මා';setTimeout(()=>all_.textContent='⧉ Set for all',2000)});
 const lab=mk(bar,'span',''),load=async()=>{r=null;show();lab.textContent='PDF පිටුව '+no+'…';try{const x=await rawPage(f,no);if(x){r=x;lab.textContent='PDF පිටුව '+no}else lab.textContent='පිටුවක් නෑ'}catch(e){lab.textContent='PDF එක අරින්න බැරි වුනා'}sc.value=(ed().s||1)*100;show()};
 mk(bar,'button','‹',()=>{if(no>1){no--;load()}});mk(bar,'button','›',()=>{no++;load()});
 const pos=e=>{const q=cv.getBoundingClientRect();return[(e.clientX-q.left)/fit,(e.clientY-q.top)/fit]},rel=([x,y])=>[+((x-m.at.x)/m.at.w).toFixed(3),+((y-m.at.y)/m.at.h).toFixed(3)];
@@ -768,7 +770,7 @@ $('sheet').insertAdjacentHTML('beforeend','<section id="hlp" class="si" hidden><
 ['පොතේ මෙනුව','පාඩම් ව්‍යුහය, පිටු අංකය, රූල් වර්ගය, Design Book (නම, කවරය, A4/B5) සහ පොත වහන්න.'],
 ['වැරැද්දක් වුනොත්','පිටුවෙ උඩ තියෙන undo / redo ඊතල ඔබන්න.'],
 ['Save','සටහන් මේ browser එකේ save වෙනවා. වෙන PC එකකිනුත් ඕන නම් Profile එකෙන් login වෙලා Drive අවසරය දෙන්න.']
-].map(([h,t])=>'<article><h4>'+h+'</h4><p>'+t+'</p></article>').join('')+'<p><small>Version 26 · 2026-12-26</small></p></section>');
+].map(([h,t])=>'<article><h4>'+h+'</h4><p>'+t+'</p></article>').join('')+'<p><small>Version 27 · 2026-12-26</small></p></section>');
 const open_set=window.openSettings;window.openSettings=()=>{open_set();panel()};t.click()}
 const sizes=[...$('usz').querySelectorAll('button')],mark=()=>sizes.forEach(b=>b.setAttribute('aria-pressed',b.textContent===size));
 sizes.forEach(b=>b.onclick=()=>{size=b.textContent;mark();render()});
