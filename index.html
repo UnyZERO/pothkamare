@@ -273,6 +273,9 @@ background:#2a1408}
 #rc .dot[aria-pressed=true]{box-shadow:0 0 0 3px #c89a48}
 #tree{position:fixed;inset:24px 40px;z-index:28;display:flex;flex-direction:column;background:#ead8ac;color:var(--ink);border:4px solid var(--ink);border-radius:6px;box-shadow:inset 0 0 0 3px #c89a48,inset 0 0 90px #8a5a2055,0 0 0 100vmax #0b0502cc}
 #tree[hidden],#te[hidden]{display:none}
+#te:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;padding:10px 14px;max-height:48%;overflow:auto}#te .sec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;align-content:flex-start;margin:0;padding:6px 10px 10px;border:2px solid #8a5a2070;border-radius:5px;background:#f4e6bd70}#te h4{width:100%;margin:0;font-size:15px}#te .sec small{width:100%;order:9;opacity:.75}#te #pr{width:auto;flex:1;min-width:420px}
+#te .dz{flex:1;min-height:54px;border:2px dashed #7a4a1c;background:#fbf3d9}#te .foot{width:100%;display:flex;gap:10px;justify-content:flex-end}
+#pv>div label{color:#f3e2b6;font-size:14px}#pv>div input{width:64px;margin-left:4px;font:600 15px sans-serif;padding:4px 6px;color:#2b1805;background:#fbf3d9;border:2px solid #c89a48;border-radius:3px}
 #th,#te{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px;font-size:20px}
 #te{border-top:3px solid var(--ink)}
 #pr{width:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}#pr small{width:100%;order:9}#pv{position:fixed;inset:24px;z-index:99;display:flex;flex-direction:column;background:#4a2a14;border:6px solid #6b3f1d;border-radius:8px}#pv>div{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;color:#f1e3bb}#pv iframe{flex:1;border:0;background:#fff}
@@ -592,32 +595,41 @@ if(o.pdf){const f=mk(h,'button','📕',()=>pdfOpen(o.pdf,m=>alert(m)));f.classNa
 if(o.k.length){const c=mk(n,'div','');c.className='ch';o.k.forEach(x=>c.append(node(x,d+1,o)))}return n}
 function draw_(){$('tb').textContent='';$('tb').append(node(root,0,null))}
 function edit(o,p){cur=o;par=p;const te=$('te');te.hidden=false;te.textContent='';
-const field=(label,type,v,w)=>{const l=mk(te,'label',label+' ');const i=mk(l,'input','');i.type=type;i.value=v||'';i.style.width=w;if(type==='number')i.min=1;i.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing)ok()};return i};
-const t=field('නම','text',o.t,'260px'),a=field('පිටු','number',o.a,'70px'),z=field('සිට','number',o.z,'70px');z.parentNode.firstChild.textContent='දක්වා ';
-function ok(){o.t=t.value.trim()||o.t;o.a=+a.value>0?Math.min(2000,Math.floor(+a.value)):0;o.z=o.a?Math.max(o.a,Math.floor(+z.value)||0):0;save();te.hidden=true;draw_()}
-mk(te,'button','හරි',ok);
-if(p){let sure=false;const del=mk(te,'button','මකන්න',()=>{if(!sure){sure=true;del.textContent='යටින් තියෙන ඒවත් මැකෙනවා. තහවුරු කරන්න';return}p.k.splice(p.k.indexOf(o),1);save();te.hidden=true;draw_()})}
+const sec=t=>{const d=mk(te,'div','');d.className='sec';mk(d,'h4',t);return d},one=sec('① පාඩම'),two=sec('② මගේ පොතේ පිටු');
+const field=(to,label,type,v,w)=>{const l=mk(to,'label',label+' '),i=mk(l,'input','');i.type=type;i.value=v||'';i.style.width=w;if(type==='number')i.min=1;i.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing){keep();te.hidden=true}};i.onchange=()=>keep();return i};
+const t=field(one,'නම','text',o.t,'220px'),a=field(two,'පටන් ගන්නෙ','number',o.a,'72px'),z=field(two,'අවසන්','number',o.z,'72px'),tip=mk(two,'small','අවසන් පිටුව අත්‍යවශ්‍ය නෑ');z.placeholder='—';
+function keep(){o.t=t.value.trim()||o.t;o.a=+a.value>0?Math.min(2000,Math.floor(+a.value)):0;const e=Math.floor(+z.value)||0;o.z=o.a&&e>=o.a?Math.min(2000,e):0;tip.textContent=e&&!o.z?'අවසන් පිටුව පටන් ගන්න පිටුවට අඩු වෙන්න බෑ':'අවසන් පිටුව අත්‍යවශ්‍ය නෑ';if(!o.z)z.value='';save();draw_()}
+const foot=mk(te,'div','');foot.className='foot';mk(foot,'button','✓ හරි',()=>{keep();te.hidden=true});
+if(p){let sure=false;const del=mk(foot,'button','පාඩම මකන්න',()=>{if(!sure){sure=true;del.textContent='යටින් තියෙන ඒවත් මැකෙනවා. තහවුරු කරන්න';return}p.k.splice(p.k.indexOf(o),1);save();te.hidden=true;draw_()})}
 pdfRow(o);t.focus();t.select()}
 // ── පාඩමකට PDF (අච්චු පොත් / reading books)
 const idb=(mode,fn)=>new Promise((res,rej)=>{const q=indexedDB.open('pothpdf',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onerror=()=>rej(q.error);q.onsuccess=()=>{const t=q.result.transaction('f',mode),r=fn(t.objectStore('f'));t.oncomplete=()=>{q.result.close();res(r.result)};t.onabort=()=>{q.result.close();rej(t.error)}}});
 const walk=(o,fn)=>{fn(o);o.k.forEach(x=>walk(x,fn))};
 async function pdfBlob(f){let b=await idb('readonly',x=>x.get(f.id));if(b)return b;const c=window.pdfCloud;if(!f.d||!c||c.state()==='out')throw 0;if(c.state()==='need'&&!await c.ask())throw 0;b=await c.get(f.d);await idb('readwrite',x=>x.put(b,f.id));return b}
-async function pdfOpen(f,fail,download){try{const u=URL.createObjectURL(new Blob([await pdfBlob(f)],{type:'application/pdf'}));
+async function pdfOpen(f,fail,download,done){try{const u=URL.createObjectURL(new Blob([await pdfBlob(f)],{type:'application/pdf'}));
 if(download){const a=document.createElement('a');a.href=u;a.download=f.n;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);return}
-const v=mk(document.body,'div','');v.id='pv';const h=mk(v,'div',''),shut_=()=>{v.remove();URL.revokeObjectURL(u);removeEventListener('keydown',esc,true)},esc=e=>{if(e.key==='Escape'){e.stopPropagation();shut_()}};mk(h,'span',f.n+(f.a>1?' · පිටුව '+f.a:''));mk(h,'button','වහන්න',shut_);addEventListener('keydown',esc,true);
-const i=mk(v,'iframe','');i.title=f.n;i.src=u+'#page='+(f.a||1)}catch(e){fail('PDF එක මේ browser එකේ නෑ. Drive එකට save කලා නම් සැකසුම් → Profile වලින් login වෙලා අවසරය දෙන්න.')}}
-function pdfRow(o,msg){$('pr')&&$('pr').remove();const r=mk($('te'),'div','');r.id='pr';const note_=mk(r,'small',msg||'');note_.setAttribute('role','status');const say_=t=>note_.textContent=t;
-if(o.pdf){const f=o.pdf;mk(r,'span','📕 '+f.n+(f.d?' (Drive ✓)':' (මේ browser එකේ විතරයි)'));
-[['පිටුව','a'],['දක්වා','z']].forEach(([t,k])=>{const i=mk(mk(r,'label',t+' '),'input','');i.type='number';i.min=1;i.value=f[k]||'';i.style.width='70px';i.oninput=()=>{f[k]=Math.max(0,Math.floor(+i.value))||0;save()}});
-mk(r,'button','අරින්න',()=>pdfOpen(f,say_));mk(r,'button','PC එකට බාගන්න',()=>pdfOpen(f,say_,true));
-mk(r,'button','අයින් කරන්න',()=>{delete o.pdf;save();let used=false;for(const k in data)if(k[0]==='#')walk(data[k],n=>used=used||!!n.pdf&&n.pdf.id===f.id);if(!used)idb('readwrite',x=>x.delete(f.id)).catch(()=>{});draw_();pdfRow(o)});return}
+$('pv')&&$('pv').shut();const v=mk(document.body,'div','');v.id='pv';const h=mk(v,'div',''),shut_=()=>{v.remove();URL.revokeObjectURL(u);removeEventListener('keydown',esc,true);done&&done()},esc=e=>{if(e.key==='Escape'){e.stopPropagation();shut_()}};v.shut=shut_;mk(h,'span',f.n);
+let fr;const show=()=>{fr&&fr.remove();fr=mk(v,'iframe','');fr.title=f.n;fr.src=u+'#page='+(f.a||1)};
+[['මේ පාඩම පටන් ගන්න PDF පිටුව','a'],['අවසන් (ඕන නම්)','z']].forEach(([t,k])=>{const i=mk(mk(h,'label',t+' '),'input','');i.type='number';i.min=1;i.value=f[k]||'';i.onchange=()=>{f[k]=Math.max(0,Math.floor(+i.value))||0;if(f.z&&f.z<(f.a||1)){f.z=0}if(k==='a')show();else if(!f.z)i.value='';save()};i.onkeydown=e=>{if(e.key==='Enter')i.blur()}});
+mk(h,'button','✓ හරි',shut_);addEventListener('keydown',esc,true);show()}catch(e){fail('PDF එක මේ browser එකේ නෑ. Drive එකට save කලා නම් සැකසුම් → Profile වලින් login වෙලා අවසරය දෙන්න.')}}
+const isPdf=x=>x&&(x.type==='application/pdf'||/\.pdf$/i.test(x.name));
+async function toDrive(o,f,say_){const c=window.pdfCloud;try{if(c.state()==='need'&&!await c.ask())return say_('Drive අවසරය නෑ. මේ browser එකේ විතරක් තියෙනවා.');say_('Drive එකට යවනවා…');f.d=await c.put(await pdfBlob(f),f.n);save();if(cur===o)pdfRow(o,'Drive එකට save වුනා.')}catch(e){say_('Drive එකට යැවුනේ නෑ. මේ browser එකේ තියෙනවා.')}}
+async function attach(o,file,say_){if(o.pdf)return say_('කලින් තියෙන PDF එක අයින් කරලා අලුත් එක දාන්න.');if(!isPdf(file))return say_('PDF file එකක් විතරයි දාන්න පුලුවන්.');
+const f={id:'p'+Date.now().toString(36),n:file.name,a:0,z:0};say_('Save වෙනවා…');try{await idb('readwrite',x=>x.put(file,f.id))}catch(e){return say_('Save වුනේ නෑ. Browser එකේ ඉඩ මදි වෙන්න පුලුවන්.')}
+o.pdf=f;save();draw_();if(cur===o){pdfRow(o);pdfOpen(f,say_,false,()=>cur===o&&pdfRow(o))}const c=window.pdfCloud;if(c&&c.state()==='ok')toDrive(o,f,m=>{const n=$('pr')&&$('pr').querySelector('small');if(n&&cur===o)n.textContent=m})}
+function pdfRow(o,msg){$('pr')&&$('pr').remove();const r=mk($('te'),'div','');r.id='pr';r.className='sec';$('te').insertBefore(r,$('te').querySelector('.foot'));mk(r,'h4','③ PDF (අච්චු පොත / reading book)');const note_=mk(r,'small',msg||'');note_.setAttribute('role','status');const say_=t=>note_.textContent=t;r.say=say_;r.node=o;
+if(o.pdf){const f=o.pdf,c=window.pdfCloud,nm=mk(r,'b','📕 '+f.n+(f.d?' (Drive ✓)':' (මේ browser එකේ විතරයි)'));
+[['PDF පිටුව','a'],['අවසන්','z']].forEach(([t,k])=>{const i=mk(mk(r,'label',t+' '),'input','');i.type='number';i.min=1;i.value=f[k]||'';i.placeholder='—';i.style.width='72px';i.onchange=()=>{f[k]=Math.max(0,Math.floor(+i.value))||0;if(f.z&&f.z<(f.a||1)){f.z=0;i.value='';say_('අවසන් පිටුව පටන් ගන්න පිටුවට අඩු වෙන්න බෑ')}save()}});
+mk(r,'button','අරින්න',()=>pdfOpen(f,say_,false,()=>cur===o&&pdfRow(o)));mk(r,'button','PC එකට බාගන්න',()=>pdfOpen(f,say_,true));
+if(!f.d&&c&&/^(ok|need)$/.test(c.state()))mk(r,'button','Drive එකට save',()=>toDrive(o,f,say_));
+let sure=false;const x=mk(r,'button','PDF අයින් කරන්න',()=>{if(!sure){sure=true;x.textContent='ශුවර්ද? ආයෙ ඔබන්න';return}delete o.pdf;save();let used=false;for(const k in data)if(k[0]==='#')walk(data[k],n=>used=used||!!n.pdf&&n.pdf.id===f.id);if(!used)idb('readwrite',y=>y.delete(f.id)).catch(()=>{});draw_();pdfRow(o)});return}
+const inp=mk(r,'input','');inp.type='file';inp.accept='application/pdf,.pdf';inp.hidden=true;inp.onchange=()=>inp.files[0]&&attach(o,inp.files[0],say_);
+const dz=mk(r,'button','⬇ PDF එක මෙතනට ඇදලා දාන්න, නැත්නම් ඔබලා තෝරන්න',()=>inp.click());dz.className='dz';
 const all=new Map();walk(root,n=>n.pdf&&all.set(n.pdf.id,n.pdf));
-if(all.size){const l=mk(r,'select','');l.setAttribute('aria-label','කලින් දාපු PDF');mk(l,'option','කලින් දාපු PDF එකක්…').value='';all.forEach(f=>mk(l,'option',f.n).value=f.id);l.onchange=()=>{const f=all.get(l.value);if(!f)return;o.pdf={...f,a:0,z:0};save();draw_();pdfRow(o)}}
-const inp=mk(r,'input','');inp.type='file';inp.accept='application/pdf,.pdf';inp.hidden=true;
-const pick_=mk(r,'button','📕 PDF එකක් දාන්න',async()=>{const c=window.pdfCloud;if(c&&c.state()==='need'&&!pick_.dataset.asked){pick_.dataset.asked=1;say_('Drive අවසරය ඉල්ලනවා…');const ok=await c.ask().catch(()=>false);say_(ok?'අවසරය ලැබුනා.':'Drive අවසරය නෑ. මේ browser එකේ විතරක් save වෙනවා.');pick_.textContent='දැන් file එක තෝරන්න';return}inp.click()});
-inp.onchange=async()=>{const file=inp.files[0];if(!file)return;const f={id:'p'+Date.now().toString(36),n:file.name,a:0,z:0};pick_.disabled=true;say_('Save වෙනවා…');
-try{await idb('readwrite',x=>x.put(file,f.id))}catch(e){pick_.disabled=false;return say_('Save වුනේ නෑ. Browser එකේ ඉඩ මදි වෙන්න පුලුවන්.')}
-o.pdf=f;save();draw_();let m='';const c=window.pdfCloud;if(c&&c.state()==='ok'){say_('Drive එකට යවනවා…');try{f.d=await c.put(file,file.name);save()}catch(e){m='Drive එකට යැවුනේ නෑ. මේ browser එකේ තියෙනවා.'}}if(cur===o)pdfRow(o,m)}}
+if(all.size){const l=mk(r,'select','');l.setAttribute('aria-label','කලින් දාපු PDF');mk(l,'option','හෝ කලින් දාපු PDF එකක්…').value='';all.forEach(f=>mk(l,'option',f.n).value=f.id);l.onchange=()=>{const f=all.get(l.value);if(!f)return;o.pdf={...f,a:0,z:0};save();draw_();pdfRow(o);pdfOpen(o.pdf,say_,false,()=>cur===o&&pdfRow(o))}}}
+// file එකක් පනේලයට ඇදලා දැමීම (browser එක file එකට මාරු වීම නවත්තනවා)
+['dragover','drop'].forEach(n=>$('tree').addEventListener(n,e=>{if(![...e.dataTransfer.types].includes('Files'))return;e.preventDefault();const r=$('pr'),over=!$('te').hidden&&r&&$('te').contains(e.target);e.dataTransfer.dropEffect=over?'copy':'none';if(n==='drop'&&over)attach(r.node,e.dataTransfer.files[0],r.say)}));
+
 function openTree(){if(document.activeElement.id==='ty')document.activeElement.blur();root=data['#'+name]||(data['#'+name]={t:bookTitle(name),k:[]});
 const th=$('th');th.textContent='';mk(th,'span',bookTitle(name)+' · කොටුවක් ඔබලා පිටුවට යන්න, ✎ වෙනස් කරන්න, ＋ යටට එකතු කරන්න');mk(th,'button','වහන්න',()=>$('tree').hidden=true);
 $('te').hidden=true;$('tree').hidden=false;draw_()}
@@ -714,7 +726,7 @@ $('sheet').insertAdjacentHTML('beforeend','<section id="hlp" class="si" hidden><
 ['පොතේ මෙනුව','පාඩම් ව්‍යුහය, පිටු අංකය, රූල් වර්ගය, Design Book (නම, කවරය, A4/B5) සහ පොත වහන්න.'],
 ['වැරැද්දක් වුනොත්','පිටුවෙ උඩ තියෙන undo / redo ඊතල ඔබන්න.'],
 ['Save','සටහන් මේ browser එකේ save වෙනවා. වෙන PC එකකිනුත් ඕන නම් Profile එකෙන් login වෙලා Drive අවසරය දෙන්න.']
-].map(([h,t])=>'<article><h4>'+h+'</h4><p>'+t+'</p></article>').join('')+'<p><small>Version 22 · 2026-12-25</small></p></section>');
+].map(([h,t])=>'<article><h4>'+h+'</h4><p>'+t+'</p></article>').join('')+'<p><small>Version 23 · 2026-12-25</small></p></section>');
 const open_set=window.openSettings;window.openSettings=()=>{open_set();panel()};t.click()}
 const sizes=[...$('usz').querySelectorAll('button')],mark=()=>sizes.forEach(b=>b.setAttribute('aria-pressed',b.textContent===size));
 sizes.forEach(b=>b.onclick=()=>{size=b.textContent;mark();render()});
