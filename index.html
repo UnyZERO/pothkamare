@@ -306,6 +306,18 @@ background:#2a1408}
 .ch>.n:only-child::after{display:none}
 body::after{content:'';position:fixed;inset:0;z-index:25;pointer-events:none;background:linear-gradient(90deg,#000b,#0000 15%,#0000 85%,#000b)}
 #umenu{position:fixed;z-index:60;display:flex;flex-direction:column;gap:4px;padding:8px;min-width:210px;background:#e6d3a3;border:4px solid #4a2610;border-radius:6px;box-shadow:0 8px 24px #000a,inset 0 0 0 2px #b8893e}#umenu[hidden]{display:none}
+#umenu{gap:0;padding:4px;min-width:178px;border-width:3px}#umenu button{display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;font:600 13px 'Noto Serif Sinhala',serif;padding:4px 9px;white-space:nowrap}
+#umenu kbd{font:500 11px sans-serif;opacity:.6}#umenu hr{width:100%;border:0;border-top:2px solid #4a261080;margin:3px 0}#umenu .usub{position:relative}#umenu .uhas::after{content:'▸';margin-left:-10px}
+#umenu .ufly{display:none;position:absolute;left:100%;top:-6px;background:#e6d3a3;border:3px solid #4a2610;border-radius:6px;padding:4px;box-shadow:0 8px 24px #000a;min-width:160px}#umenu.uflip .ufly{left:auto;right:100%}
+#umenu .usub:hover>.ufly,#umenu .usub.open>.ufly{display:block}#umenu .usub:hover>.ufly.ubul,#umenu .usub.open>.ufly.ubul{display:grid;grid-template-columns:repeat(5,30px);gap:4px;min-width:0;padding:6px}
+#umenu .ubul button{width:30px;height:30px;justify-content:center;padding:0;border:1px solid #4a261080;border-radius:3px;font-size:15px}
+.utoast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 8px 24px #000a;z-index:90;background:#e6d3a3;color:#2b1805;border:3px solid #4a2610;border-radius:6px;padding:7px 16px;font:600 14px 'Noto Serif Sinhala',serif}
+#uov{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:#0008}#uov>div{width:340px;background:#ead8ac;border:5px solid #4a2610;border-radius:8px;padding:14px 20px;color:#2b1805;font:600 15px 'Noto Serif Sinhala',serif;text-align:center}
+#uov button{font:700 14px 'Noto Serif Sinhala',serif;color:#2b1805;background:#d9bc7e;border:2px solid #4a2610;border-radius:4px;padding:5px 22px;margin:0 8px;cursor:pointer}#uov button.udef{background:linear-gradient(#f0d08a,#c2903c);box-shadow:0 0 0 2px #b8893e}
+#uex .urange{width:100%}#uex .urange input{width:74px;font:14px sans-serif;padding:3px;background:#f1e3bb;color:#2b1805;border:2px solid #5a3214;border-radius:3px}
+.ubigb{position:absolute;right:10px;bottom:8px;z-index:5;width:30px;height:30px;padding:0;font:18px/1 sans-serif;color:#3a2008;background:#e6d3a3cc;border:2px solid #4a2610;border-radius:5px;cursor:pointer}
+#ubig{position:fixed;inset:0;z-index:70;overflow:auto;background:#000d;text-align:center;padding:16px 0;box-sizing:border-box}#ubig canvas{position:static!important;display:block;margin:0 auto;width:min(92vw,1200px)!important;height:auto!important;box-shadow:0 8px 40px #000}#ubig p{color:#ead8ac}
+#ubig button{position:fixed;top:12px;right:24px;width:40px;height:40px;font:700 24px/1 sans-serif;background:#d9bc7e;color:#2b1805;border:3px solid #4a2610;border-radius:6px;cursor:pointer}
 #umenu button{box-shadow:none;font:600 15px 'Noto Serif Sinhala',serif;color:#3a2008;background:none;border:0;border-bottom:1px solid #8a5a2040;padding:8px 10px;text-align:left;cursor:pointer}#umenu button:hover{background:#c8842e50}.pg.one{outline:2px dashed #8a5a20aa;outline-offset:-8px}
 .usl{display:flex;align-items:center;gap:9px;padding:4px 2px;cursor:pointer;touch-action:none;color:#3a2008}.usl small{font-size:11px}.usl big{font-size:21px}.usl span{position:relative;flex:1;height:6px;border-radius:3px;background:#5a3214;display:flex;justify-content:space-between;align-items:center}.usl i{width:3px;height:12px;background:#5a3214}.usl b{position:absolute;top:50%;width:14px;height:20px;transform:translate(-50%,-50%);border-radius:4px;background:linear-gradient(#e7c57a,#9a6a24);border:1px solid #4a2610;box-shadow:0 2px 3px #0008}
 .lang{display:flex;justify-content:center;gap:12px;cursor:default;font:700 15px 'Noto Serif Sinhala',serif;color:#3a2008;padding:2px 0}
@@ -472,7 +484,7 @@ const rest=b.value,head=t?t.t:'',hc=Array.from({length:head.length},(_,i)=>(t.cc
 const join=width(head+rest,{...nq,cc:[...hc,...q.cc]})<=right(n,nq.y,nq.x)-nq.x;if(join)nq.cc=[...hc,...q.cc];end(!join);
 if(t){const L=data[name+'|'+n];L.splice(L.indexOf(t),1)}
 open_(nq,join?head+rest:head).then(()=>{box.setSelectionRange(head.length,head.length);box.oninput({})})};
-b.onkeydown=ev=>{if(ev.isComposing)return;if(ev.key==='Backspace'&&!q.a&&!ev.ctrlKey&&!b.selectionStart&&!b.selectionEnd){ev.preventDefault();back();return}if(ev.key===' ')word();if(ev.key==='Enter'||ev.key==='Escape'){ev.preventDefault();word();if(ev.key==='Enter'&&b.value.trim()==='•'){b.value='';q.cc=[];prev='';look();record('type');return}const bl=b.value.startsWith('• ')?'• ':'',next=down(q);if(q.a)next.x=q.x;end(true);if(ev.key==='Enter')open_(next,bl)}};
+b.onkeydown=ev=>{if(ev.isComposing)return;if((ev.ctrlKey||ev.metaKey)&&!ev.altKey&&!ev.shiftKey){const f={KeyB:doBold,KeyH:doHilite,KeyL:ctrlL}[ev.code];if(f){ev.preventDefault();ev.stopPropagation();f();return}}if(ev.key==='Backspace'&&!q.a&&!ev.ctrlKey&&!b.selectionStart&&!b.selectionEnd){ev.preventDefault();back();return}if(ev.key===' ')word();if(ev.key==='Enter'||ev.key==='Escape'){ev.preventDefault();word();if(ev.key==='Enter'&&b.value.trim()==='•'){b.value='';q.cc=[];prev='';look();record('type');return}const next=down(q);if(q.a)next.x=q.x;end(true);if(ev.key==='Enter')open_(next,'')}};
 b.onpointerdown=ev=>ev.stopPropagation();b.ondblclick=ev=>{ev.stopPropagation();if(!b.value){end(false);type(P,ev)}}}
 function type(P,e){if(tool.k!=='txt'||busy)return;const r=P.d.getBoundingClientRect(),u=unit(),W=r.width,x=(e.clientX-r.left)/W,n=at+P.i;
 const y=Math.min(maxLine(),Math.max(4,Math.ceil((e.clientY-r.top)/W/u)))*u,L=list(P.i);
@@ -498,12 +510,51 @@ if(box&&box.isConnected&&box.value)box.drag(e.clientX,true)});
 P.d.ondblclick=e=>{if(!skip)type(P,e)}});
 let one=false;window.oneOff=()=>{one=false;um.hidden=true};const um=document.createElement('div');um.id='umenu';um.hidden=true;document.body.append(um);
 const umx=()=>{um.hidden=true},setOne=v=>{one=v;pages.forEach(P=>P.d.classList.toggle('one',v))},pen=()=>{if(tool.k!=='txt')document.querySelector('#tools [aria-label^="ඩිජිටල් පෑන"]').click()},live_=()=>box&&box.isConnected;
-function bullet(){const v=box.value,had=v.startsWith('• '),c=box.q.cc||[];box.q.cc=had?c.slice(2):[null,null,...c];box.value=had?v.slice(2):'• '+v;box.sync(box.value);box.focus();box.setSelectionRange(box.value.length,box.value.length);box.format({},0,0)}
-pages.forEach(P=>P.d.addEventListener('contextmenu',e=>{if(busy)return;e.preventDefault();const pt={clientX:e.clientX,clientY:e.clientY},onBox=e.target.id==='ty';
+const BUL=['•','◦','▪','◆','▸','➤','–','✓','★','□'];
+let bulOrder=BUL.slice();try{const o=JSON.parse(localStorage.getItem('potbullets'));if(Array.isArray(o))bulOrder=[...new Set([...o.filter(c=>BUL.includes(c)),...BUL])]}catch(e){}
+// bullet = සිරස් රූලට වමෙන් තියෙන එක අකුරක margin item එකක්
+function setBullet(P,pt,ch){pen();const r=P.d.getBoundingClientRect(),u=unit(),n=at+P.i,y=(live_()&&box.q.n===n&&pt.onBox?box.q.y:Math.min(maxLine(),Math.max(4,Math.ceil((pt.clientY-r.top)/r.width/u)))*u);
+if(live_())box.done_();const k=name+'|'+n,L=data[k]||(data[k]=[]),mg=L.filter(o=>o.k==='txt'&&o.a&&Math.abs(o.p[0][1]-y)<u/2),m=mg.find(o=>BUL.includes(o.t));
+if(!m&&mg.some(o=>!/^\s*\d+[.)]?\s*$/.test(o.t)))return;
+bulOrder=[ch,...bulOrder.filter(c=>c!==ch)];try{localStorage.setItem('potbullets',JSON.stringify(bulOrder))}catch(e){}
+if(m)m.t=ch;else{const bi=item({y,u,c:tool.c,f:st.f,z:.76,a:1,x:MX-.012},ch);mg.forEach(o=>o.p=[[+(MX-.012-width(ch,bi)-.008).toFixed(4),o.p[0][1]]]);L.push(bi)}save();render();record('format');
+type(P,{clientX:r.left+(MX+.014)*r.width,clientY:r.top+(y-u*.4)*r.width})}
+const selAll=()=>{if(box.selectionStart===box.selectionEnd){box.focus();box.setSelectionRange(0,box.value.length)}return[box.selectionStart,box.selectionEnd]};
+function doBold(){if(!live_()||!box.value)return;const [a,z]=range_(box);box.format({b:box.all('b',a,z)?0:1},a,z)}
+function doHilite(){if(!live_()||!box.value.trim())return;const b=box,q=b.q,v=b.value,sa=b.selectionStart,sz=b.selectionEnd,[a,z]=range_(b),x0=q.a?q.x-width(v,q):q.x,lo=+(x0+width(v.slice(0,a),q)).toFixed(4),hi=+(x0+width(v.slice(0,z),q)).toFixed(4),y=q.y,P=pages.find(P=>at+P.i===q.n);b.done_();
+const k=name+'|'+q.n,L=data[k]||(data[k]=[]),i=L.findIndex(o=>o.k==='dh'&&o.r.length===1&&Math.abs(o.r[0][0]-lo)<.004&&Math.abs(o.r[0][1]-hi)<.004&&Math.abs(o.r[0][2]-y)<.002);
+if(i>=0)L.splice(i,1);else L.push({k:'dh',c:hl.c,al:hl.al,h:hl.h,st:hl.st,u:unit(),r:[[lo,hi,y]]});save();render();record('draw');
+if(P){const r=P.d.getBoundingClientRect();type(P,{clientX:r.left+(x0+.002)*r.width,clientY:r.top+(y-unit()*.4)*r.width});if(live_()){box.focus();box.setSelectionRange(sa,sz);box.format({},sa,sz)}}}
+// Ctrl+L: link තියෙන අකුරු select කරලා නම් link එක අයින්; නැත්නම් link කොටුව
+function ctrlL(){if(!live_())return;const a=box.selectionStart,z=box.selectionEnd,hit=[];for(let i=a;i<z;i++)if(box.linkAt(i))hit.push(i);
+if(!hit.length)return doLink('');let lo=hit[0],hi=hit[hit.length-1]+1;const first=box.linkAt(lo),last=box.linkAt(hi-1);while(lo>0&&box.linkAt(lo-1)===first)lo--;while(hi<box.value.length&&box.linkAt(hi)===last)hi++;box.format({l:''},lo,hi);box.setSelectionRange(a,z);box.format({},a,z)}
+function doLink(mode){if(!live_())return;selAll();box.format({},0,0);lmode=mode;hide_();lb.click()}
+function doCopy(t){if(t)navigator.clipboard.writeText(t).catch(()=>{})}
+async function doPaste(go){let t='';try{t=await navigator.clipboard.readText()}catch(e){return}
+if(!t||!go())return;if(box.q.a){box.setRangeText(t.replace(/\s+/g,' '),box.selectionStart,box.selectionEnd,'end');box.oninput({})}else box.onpaste({preventDefault(){},clipboardData:{getData:()=>t}})}
+function linkRange(i){const u=box.linkAt(i);let a=i,z=i+1;while(a>0&&box.linkAt(a-1)===u)a--;while(z<box.value.length&&box.linkAt(z)===u)z++;box.focus();box.setSelectionRange(a,z);return[u,a,z]}
+um.onmousedown=e=>e.preventDefault();
+pages.forEach(P=>P.d.addEventListener('contextmenu',e=>{if(busy)return;e.preventDefault();const onBox=e.target.id==='ty',pt={clientX:e.clientX,clientY:e.clientY,onBox};
 const go=()=>{pen();if(onBox&&live_())return true;if(live_())box.done_();type(P,pt);return live_()};
-const r=P.d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.width,u=unit(),line=onBox&&live_()?box.value:(list(P.i).find(o=>o.k==='txt'&&y>o.p[0][1]-u&&y<o.p[0][1]+u*.3&&x>=o.p[0][0]-(o.a?width(o.t,o):0)-u&&x<=o.p[0][0]+(o.a?0:width(o.t,o))+u)||{}).t||'';
-um.textContent='';[['✎ Edit',go],[line.startsWith('• ')?'• Bullet අයින් කරන්න':'• Bullets එකතු කරන්න',()=>{if(go())bullet()}],['🔗 Link එකක් දාන්න',()=>{if(!go())return;if(!onBox||box.selectionStart===box.selectionEnd){box.focus();box.setSelectionRange(0,box.value.length);box.format({},0,0)}hide_();lb.click()}],[(one?'✓ ':'')+'මුලු පිටුවම Edit',()=>{pen();setOne(!one)}]].forEach(([t,f])=>kbtn(um,t,()=>{umx();f()}));
-um.hidden=false;um.style.left=Math.min(e.clientX,innerWidth-um.offsetWidth-8)+'px';um.style.top=Math.min(e.clientY,innerHeight-um.offsetHeight-8)+'px'}));
+const r=P.d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.width,u=unit(),line=onBox&&live_()?box.value:(list(P.i).find(o=>o.k==='txt'&&!o.a&&y>o.p[0][1]-u&&y<o.p[0][1]+u*.3&&x>=o.p[0][0]-u&&x<=o.p[0][0]+width(o.t,o)+u)||{}).t||'';
+const sel=onBox&&live_()&&box.selectionStart<box.selectionEnd?box.value.slice(box.selectionStart,box.selectionEnd):'';
+const url=liveLink(onBox&&live_()?box.linkAt(charAt(P,e.clientX)):linkHit(P,e))?(onBox&&live_()?box.linkAt(charAt(P,e.clientX)):linkHit(P,e)):'';
+um.textContent='';
+const item_=(to,t,key,f,keep)=>{const b=kbtn(to,'',()=>{if(!keep)umx();f(b)});mk(b,'span',t);if(key)mk(b,'kbd',key);return b};
+const sub=(t,key,f,cls)=>{const w=mk(um,'div','');w.className='usub';item_(w,t,key,()=>{if(f){umx();f()}else w.classList.toggle('open')},true).classList.add('uhas');const fl=mk(w,'div','');fl.className='ufly '+(cls||'');return fl};
+item_(um,(one?'✓ ':'')+'Edit Page','',()=>{pen();setOne(!one)});
+const lf=sub('Link','Ctrl+L',()=>{if(go())doLink('')});item_(lf,'Link Address','',()=>{if(go())doLink('web')});item_(lf,'පොත් ඇතුලෙන්ම','',()=>{if(go())doLink('pot')});
+const bf=sub('Bullets','',()=>setBullet(P,pt,bulOrder[0]),'ubul');bulOrder.forEach(c=>{const b=kbtn(bf,c,()=>{umx();setBullet(P,pt,c)});b.setAttribute('aria-label','Bullet '+c)});
+item_(um,'Copy','Ctrl+C',()=>doCopy(sel));
+item_(um,'Paste','Ctrl+V',()=>doPaste(go));
+item_(um,'Bold','Ctrl+B',()=>{if(go())doBold()});
+item_(um,'Highlight','Ctrl+H',()=>{if(go())doHilite()});
+if(url){mk(um,'hr','');
+item_(um,'Open Link','',()=>{url[0]==='p'?follow(url):window.open(url,'_blank','noopener,noreferrer')});
+const onLink=f=>{const cx=e.clientX;let i;if(onBox&&live_())i=charAt(P,cx);else{if(!go())return;i=charAt(P,cx)}f(linkRange(i))};
+item_(um,'Edit Link','',()=>onLink(()=>{hide_();lb.click()}));
+item_(um,'Remove Link','',()=>onLink(([l,a,z])=>box.format({l:''},a,z)))}
+um.hidden=false;um.style.left=Math.max(8,Math.min(e.clientX,innerWidth-um.offsetWidth-8))+'px';um.style.top=Math.max(8,Math.min(e.clientY,innerHeight-um.offsetHeight-8))+'px';um.classList.toggle('uflip',um.getBoundingClientRect().right+200>innerWidth)}));
 addEventListener('pointerdown',e=>{if(!um.contains(e.target))umx()},true);addEventListener('keydown',e=>{if(e.key==='Escape')umx()},true);addEventListener('resize',umx);
 pages.forEach(P=>P.d.addEventListener('mousedown',e=>{if(!one||tool.k!=='txt'||busy||e.button||e.target.id==='ty'||e.target.closest('svg'))return;e.preventDefault();e.stopImmediatePropagation();skip=true;if(live_())box.done_();type(P,e)},true));
 // ── පොත් අතර link: pot:පොත:පිටුව
@@ -551,7 +602,7 @@ langs.className='lang';pick(tabs,tabs.children[0]);symbols();
 const inks=row(ed),fonts=row(ed),sizes=row(ed),marks_=row(ed),linkbox=document.createElement('div');ed.append(linkbox);linkbox.id='lk';linkbox.hidden=true;inks.className='inks';fonts.className='g4';sizes.className='g3';marks_.className='g4';
 const live=()=>box&&box.isConnected?box:null,range_=b=>b.selectionStart<b.selectionEnd?[b.selectionStart,b.selectionEnd]:[0,b.value.length];
 [['B','b','Bold'],['I','i','Italic'],['U','u','Underline'],['S','s','Strikethrough']].forEach(([t,k,l])=>{const x=kbtn(marks_,t,()=>{const b=live();if(!b)return;const [a,z]=range_(b),on=!b.all(k,a,z);b.format({[k]:on?1:0},a,z)},'mk_'+k);x.title=l;x.setAttribute('aria-label',l)});
-let lt=0,lok=null,lbox=null,lclose=null,ldirty=()=>false,lfrom=null;
+let lmode='',lt=0,lok=null,lbox=null,lclose=null,ldirty=()=>false,lfrom=null;
 document.body.append(linkbox);
 const hide_=()=>{clearTimeout(lt);linkbox.hidden=true;linkbox.textContent='';lclose=null;ldirty=()=>false;if(lbox){lbox.keep=false;lbox=null}};
 const seat=()=>{if(!lfrom)return;const w=linkbox.offsetWidth,h=linkbox.offsetHeight;linkbox.style.left=Math.max(8,Math.min(lfrom.left,innerWidth-w-8))+'px';linkbox.style.top=Math.max(8,lfrom.bottom+h+10>innerHeight?lfrom.top-h-10:lfrom.bottom+10)+'px'};
@@ -562,14 +613,15 @@ else if(type==='pointerdown'){const b=lbox;hide_();if(b.isConnected)b.done_()}},
 addEventListener('keydown',e=>{if(!lbox||e.isComposing||(e.key!=='Enter'&&e.key!=='Escape'))return;if(e.key==='Enter'&&linkbox.contains(e.target)&&e.target.tagName==='BUTTON'&&!e.target.closest('.unum'))return;e.preventDefault();e.stopImmediatePropagation();e.key==='Enter'?lok():lclose()},true);
 const lb=kbtn(marks_,'',()=>{const b=live();hide_();if(!b)return;lfrom=b.getBoundingClientRect();linkbox.hidden=false;
 if(b.selectionStart===b.selectionEnd){linkbox.textContent='මුලින් වචන select කරන්න';seat();lt=setTimeout(hide_,2200);return}
-const a=b.selectionStart,z=b.selectionEnd,was=b.linkAt(a)||'',i=document.createElement('input'),note_=document.createElement('small'),mid=document.createElement('div'),acts=document.createElement('div');let pick_=null;const lock=()=>{const web=!!i.value.trim(),book=!web&&!!pick_&&pick_.used();mid.inert=web;mid.classList.toggle('ulock',web);i.disabled=book;i.classList.toggle('ulock',book)};
+const a=b.selectionStart,z=b.selectionEnd,was=b.linkAt(a)||'',i=document.createElement('input'),note_=document.createElement('small'),mid=document.createElement('div'),acts=document.createElement('div');let pick_=null,touched=false;const mode=lmode;lmode='';const lock=()=>{const web=!!i.value.trim(),book=!web&&!!pick_&&pick_.used();mid.inert=web;mid.classList.toggle('ulock',web);i.disabled=book;i.classList.toggle('ulock',book)};
 b.keep=true;lbox=b;i.placeholder='https://…';i.setAttribute('aria-label','Link ලිපිනය');i.value=/^pot:/.test(was)?'':was;const first=i.value;
 const close_=()=>{hide_();if(b.isConnected){b.focus();b.setSelectionRange(a,z);b.format({},a,z)}},set=u=>{b.format({l:u},a,z);close_()};
-const ok=()=>{let u=i.value.trim();if(pick_&&!u)return set(pick_());if(!u){note_.textContent='ලිපිනයක් හෝ පොතක පිටුවක් දෙන්න';return}if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;if(!/^https?:\/\/[^\s]+$/i.test(u)){note_.textContent='http / https ලිපිනයක් දෙන්න';return}set(u)};
+const ok=()=>{let u=i.value.trim();if(pick_&&!u&&touched)return set(pick_());if(!u){note_.textContent='ලිපිනයක් හෝ පොතක පිටුවක් දෙන්න';return}if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;if(!/^https?:\/\/[^\s]+$/i.test(u)){note_.textContent='http / https ලිපිනයක් දෙන්න';return}set(u)};
 i.oninput=lock;lok=ok;
-const or_=document.createElement('p');or_.className='uor';or_.textContent='හෝ';linkbox.append(i,or_,mid,note_,acts);kbtn(mid,'📖 පොතක පිටුවකට',x=>{x.remove();pick_=bookPicker(mid,lock);seat()});kbtn(mid,'📍 පොතේ තැන පෙන්නන්න',()=>{hide_();startPick(b,a,z)});
+const or_=document.createElement('p');or_.className='uor';or_.textContent='හෝ';if(mode==='web')linkbox.append(i,note_,acts);else{if(mode==='pot')linkbox.append(mid,note_,acts);else linkbox.append(i,or_,mid,note_,acts);
+pick_=bookPicker(mid,()=>{touched=true;lock()});kbtn(mid,'📍 පොතේ තැන පෙන්නන්න',()=>{hide_();startPick(b,a,z)})}
 kbtn(acts,'Save',ok,'udef');kbtn(acts,"Don't save",close_);if(was)kbtn(acts,'Link අයින්',()=>set(''));
-ldirty=()=>!!pick_||i.value.trim()!==first;lclose=close_;lock();seat();i.focus()});
+ldirty=()=>touched||i.value.trim()!==first;lclose=close_;lock();seat();(mode==='pot'?mid.querySelector('select'):i).focus()});
 lb.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></svg>';
 lb.title='Link';lb.style.display='none';lb.setAttribute('aria-label','Link');
 // ලියා අවසන් link එකක් ඔබුවම
@@ -610,25 +662,35 @@ g.fillStyle='#0d0401';g.fillRect(x,0,4,1080);g.fillStyle='#ffc88030';g.fillRect(
 bk.style.backgroundImage=`radial-gradient(ellipse 60% 75% at 50% 42%,#ffd26a30,transparent 70%),url(${c.toDataURL('image/jpeg',.85)})`;bk.style.backgroundSize='cover'})();
 document.body.insertAdjacentHTML('beforeend','<div id="tree" hidden role="dialog" aria-label="පාඩම් ව්‍යුහය"><div id="th"></div><div id="tb"></div><div id="te" hidden></div></div>');
 const LV=['විෂය','පාඩම','අනු පාඩම','මාතෘකාව','අනු මාතෘකාව','කරුණ'];
-let root,cur,par;
+let root,cur,par,ENDS=new Map();
 function mk(to,tag,text,fn){const e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;to.append(e);return e}
 function go(o){$('tree').hidden=true;turn(o.a-1)}
 function add(o,d){const c={t:'අලුත් '+LV[Math.min(5,d+1)],k:[]};o.k.push(c);save();draw_();edit(c,o)}
 function node(o,d,p){const n=document.createElement('div');n.className='n'+(d?'':' root');const h=mk(n,'div','');h.className='hx';
-const b=mk(h,'button','',()=>o.a?go(o):edit(o,p));b.className='h';const s=mk(b,'span',o.t);if(o.a)mk(s,'small','පිටු '+o.a+(o.z>o.a?' – '+o.z:''));
+const b=mk(h,'button','',()=>o.a?go(o):edit(o,p));b.className='h';const s=mk(b,'span',o.t);if(o.a){const z=ENDS.get(o);mk(s,'small','පිටු '+o.a+(z>o.a&&z<Infinity?' – '+z:''))}
 const e=mk(h,'button','✎',()=>edit(o,p));e.className='m';e.setAttribute('aria-label','වෙනස් කරන්න: '+o.t);
 const a=mk(h,'button','＋',()=>add(o,d));a.className='m';a.setAttribute('aria-label','යටට එකතු කරන්න: '+o.t);
 if(o.pdf){const f=mk(h,'button','📕',()=>pdfOpen(o.pdf,m=>alert(m)));f.className='m';f.title=o.pdf.n;f.setAttribute('aria-label','PDF අරින්න: '+o.t)}
 if(o.k.length){const c=mk(n,'div','');c.className='ch';o.k.forEach(x=>c.append(node(x,d+1,o)))}return n}
-function draw_(){pdfTabs();$('tb').textContent='';$('tb').append(node(root,0,null))}
+function draw_(){ENDS=pageEnds(root);pdfTabs();$('tb').textContent='';$('tb').append(node(root,0,null))}
 function edit(o,p){cur=o;par=p;const te=$('te');te.hidden=false;te.textContent='';
 const sec=t=>{const d=mk(te,'div','');d.className='sec';mk(d,'h4',t);return d},one=sec('① පාඩම'),two=sec('② මගේ පොතේ පිටු');
-const field=(to,label,type,v,w)=>{const l=mk(to,'label',label+' '),i=mk(l,'input','');i.type=type;i.value=v||'';i.style.width=w;if(type==='number')i.min=1;i.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing){keep();te.hidden=true}};i.onchange=()=>keep();return i};
+const field=(to,label,type,v,w)=>{const l=mk(to,'label',label+' '),i=mk(l,'input','');i.type=type;i.value=v||'';i.style.width=w;if(type==='number')i.min=1;i.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();if(keep())te.hidden=true}};i.onchange=()=>keep();return i};
 const t=field(one,'නම','text',o.t,'220px'),a=field(two,'පටන් ගන්නෙ','number',o.a,'72px'),z=field(two,'අවසන්','number',o.z,'72px'),tip=mk(two,'small','අවසන් පිටුව අත්‍යවශ්‍ය නෑ');z.placeholder='—';
-function keep(){o.t=t.value.trim()||o.t;o.a=+a.value>0?Math.min(2000,Math.floor(+a.value)):0;const e=Math.floor(+z.value)||0;o.z=o.a&&e>=o.a?Math.min(2000,e):0;tip.textContent=e&&!o.z?'අවසන් පිටුව පටන් ගන්න පිටුවට අඩු වෙන්න බෑ':'අවසන් පිටුව අත්‍යවශ්‍ය නෑ';if(!o.z)z.value='';save();draw_()}
-const foot=mk(te,'div','');foot.className='foot';mk(foot,'button','✓ හරි',()=>{keep();te.hidden=true});
+function keep(){if($('uov'))return false;o.t=t.value.trim()||o.t;const na=+a.value>0?Math.min(2000,Math.floor(+a.value)):0,e=Math.floor(+z.value)||0;let nz=na&&e>=na?Math.min(2000,e):0;
+tip.textContent=e&&!nz?'අවසන් පිටුව පටන් ගන්න පිටුවට අඩු වෙන්න බෑ':'අවසන් පිටුව අත්‍යවශ්‍ය නෑ';
+const set=()=>{o.a=na;o.z=nz;if(!nz)z.value='';save();draw_()},undo=()=>{a.value=o.a||'';z.value=o.z||'';save();draw_()};
+const lesson=p&&(p===root||(root.k||[]).includes(p));
+if(lesson&&na&&(na!==o.a||nz!==(o.z||0))){const S=p.k.filter(s=>s!==o&&s.a);
+const same=S.filter(s=>s.a===na),early=S.filter(s=>s.a<na&&na<=(s.z||Math.min(Infinity,...S.filter(x=>x.a>s.a).map(x=>x.a-1)))),late=S.filter(s=>nz&&s.a>na&&s.a<=nz);
+if(same.length||early.length||late.length){overlapAsk(()=>{same.forEach(s=>{s.a=0;s.z=0});early.forEach(s=>s.z=na-1);if(late.length)nz=Math.min(...late.map(s=>s.a))-1;set();z.value=nz||''},undo);return false}}
+set();return true}
+const foot=mk(te,'div','');foot.className='foot';mk(foot,'button','✓ හරි',()=>{if(keep())te.hidden=true});
 if(p){let sure=false;const del=mk(foot,'button','පාඩම මකන්න',()=>{if(!sure){sure=true;del.textContent='යටින් තියෙන ඒවත් මැකෙනවා. තහවුරු කරන්න';return}p.k.splice(p.k.indexOf(o),1);save();te.hidden=true;draw_()})}
 pdfRow(o);t.focus();t.select()}
+function overlapAsk(yes,no){const d=mk(document.body,'div','');d.id='uov';d.setAttribute('role','alertdialog');const c=mk(d,'div','');mk(c,'p','මෙය වෙනත් පාඩමක ඉඩකඩක් බව සටහන්ව ඇත. ඔබට මෙය අවශ්‍යද?');
+const done=f=>{removeEventListener('keydown',esc,true);d.remove();f()},esc=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation()}};addEventListener('keydown',esc,true);
+mk(c,'button','ඔව්',()=>done(yes));const n=mk(c,'button','නැහැ',()=>done(no));n.className='udef';n.focus()}
 // ── පාඩමකට PDF (අච්චු පොත් / reading books)
 const idb=(mode,fn)=>new Promise((res,rej)=>{const q=indexedDB.open('pothpdf',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onerror=()=>rej(q.error);q.onsuccess=()=>{const t=q.result.transaction('f',mode),r=fn(t.objectStore('f'));t.oncomplete=()=>{q.result.close();res(r.result)};t.onabort=()=>{q.result.close();rej(t.error)}}});
 const walk=(o,fn)=>{fn(o);o.k.forEach(x=>walk(x,fn))};
@@ -699,8 +761,10 @@ const pos=e=>{const q=cv.getBoundingClientRect();return[(e.clientX-q.left)/fit,(
 cv.onpointerdown=e=>{if(!r)return;cv.setPointerCapture(e.pointerId);const p=pos(e),E=ed();if(tool==='erase'){drag=[+(rad.value*F.w/200/m.at.w).toFixed(3),...rel(p)];E.e.push(drag);show()}else drag={p,x:E.x||0,y:E.y||0}};
 cv.onpointermove=e=>{if(!drag)return;const p=pos(e);if(tool==='erase')drag.push(...rel(p));else{ed().x=drag.x+(p[0]-drag.p[0])/F.w;ed().y=drag.y+(p[1]-drag.p[1])/F.h}show()};
 cv.onpointerup=()=>{if(drag){drag=null;save()}};pick_('erase');load();return box_}
-function lessonTags(n){const t=data['#'+name],all=[],starts=[];if(!t)return[];walk(t,o=>{if(o.a)starts.push(o.a);if(o===t?o.pdf:o.a)all.push(o)});
-return all.filter(o=>{if(!o.a)return true;const end=o.z||Math.min(Infinity,...starts.filter(a=>a>o.a).map(a=>a-1));return n>=o.a&&n<=Math.max(o.a,end)})}
+// හැම කොටසකම ඉවර වෙන පිටුව. d: 1 පාඩම, 2 අනු පාඩම, 3+ මාතෘකා (එකම පිටුවක ඉවර/පටන් පුලුවන්)
+function pageEnds(t){const M=new Map();(function go_(p,d,top){const K=p.k||[];K.forEach((o,i)=>{const later=K.filter((s,j)=>s!==o&&s.a&&(o.a?s.a>o.a||(d>2&&s.a===o.a&&j>i):j>i)).map(s=>d>2&&o.a?s.a:s.a-1);let end=Math.min(top,...later);if(o.a){end=Math.max(o.a,o.z||end);M.set(o,end)}go_(o,d+1,end)})})(t,1,Infinity);return M}
+function lessonTags(n){const t=data['#'+name],all=[];if(!t)return[];const E=pageEnds(t);walk(t,o=>{if(o===t?o.pdf:o.a)all.push(o)});
+return all.filter(o=>!o.a||n>=o.a&&n<=E.get(o))}
 const tagFont="700 12px 'Noto Serif Sinhala',serif",meas=document.createElement('canvas').getContext('2d'),seg=new Intl.Segmenter('si');
 function tagBoxes(P,list_){const L=list_.slice(0,3),W=P.d.offsetWidth,right=W*.87,left=Math.max(68,W*.12+9)+82,avail=right-left-5*(L.length-1)-22*L.length;
 meas.font=tagFont;const total=L.reduce((a,o)=>a+meas.measureText(o.t).width,0),size=Math.min(12,12*avail/(total||1));meas.font=tagFont.replace('12px',size+'px');
@@ -716,26 +780,36 @@ const list_=mk(c,'div',''),t=data['#'+name],rows_=[];list_.className='uexl';
 const add=(o,depth)=>{const l=mk(list_,'label',''),x=mk(l,'input','');x.type='checkbox';l.append(' '+o.t+(o.a?' (පිටු '+o.a+(o.z?'–'+o.z:'')+')':''));l.style.paddingLeft=depth*20+'px';const row={o,x,depth};rows_.push(row);
 x.onchange=()=>{for(let i=rows_.indexOf(row)+1;i<rows_.length&&rows_[i].depth>depth;i++){rows_[i].x.checked=x.checked;rows_[i].x.disabled=x.checked}};(o.k||[]).forEach(k=>add(k,depth+1))};
 if(t)(t.k||[]).forEach(o=>add(o,0));
-const msg=mk(c,'p','');msg.setAttribute('role','status');const go_=mk(c,'button','PDF හදන්න',async()=>{go_.disabled=true;try{await exportPdf(rows_.filter(r=>r.x.checked).map(r=>r.o),m=>msg.textContent=m,()=>!d.isConnected)}catch(e){msg.textContent='PDF එක හදන්න බැරි වුනා: '+String(e&&e.message||e).slice(0,100)}go_.disabled=false});mk(c,'button','වහන්න',()=>d.remove())}
-async function exportPdf(sel,say_,gone){const t=data['#'+name],nodes=[],starts=[];if(t)walk(t,o=>{if(o.a)starts.push(o.a);nodes.push(o)});const pick_=sel.length?sel:nodes,book=name,ratio=size==='A4'?210/297:176/250;
+const rg=mk(c,'div','');rg.className='urange';const num=(l,al)=>{const i=mk(rg,'input','');i.type='number';i.min=1;i.setAttribute('aria-label',al);mk(rg,'span',l);return i};mk(rg,'span','පිටු ');const r0=num(' සිට ','පටන් පිටුව'),r1=num(' දක්වා','අවසන් පිටුව');
+const msg=mk(c,'p','');msg.setAttribute('role','status');const go_=mk(c,'button','PDF හදන්න',async()=>{go_.disabled=true;try{const lo=Math.floor(+r0.value)||0,hi=Math.floor(+r1.value)||0;if(!lo!==!hi){go_.disabled=false;return}
+if(lo&&hi<lo){const w=mk(document.body,'div','පිටු යෙදීමේ වරදක් ඇත');w.className='utoast';w.setAttribute('role','alert');setTimeout(()=>w.remove(),2400);go_.disabled=false;return}
+const range=lo?[lo,hi]:null;await exportPdf(range?[]:rows_.filter(r=>r.x.checked).map(r=>r.o),m=>msg.textContent=m,()=>!d.isConnected,range)}catch(e){msg.textContent='PDF එක හදන්න බැරි වුනා: '+String(e&&e.message||e).slice(0,100)}go_.disabled=false});mk(c,'button','වහන්න',()=>d.remove())}
+async function exportPdf(sel,say_,gone,range){const t=data['#'+name],nodes=[],E=t?pageEnds(t):new Map();if(t)walk(t,o=>nodes.push(o));const pick_=sel.length?sel:nodes,book=name,ratio=size==='A4'?210/297:176/250;
 const written=Object.keys(data).filter(k=>k.startsWith(book+'|')&&data[k].length).map(k=>+k.split('|')[1]+1),last=Math.max(0,...written),want=new Set(sel.length?[]:written),pdfs=new Map();say_('පිටු ගණන් බලනවා…');
-for(const o of pick_){if(!o.a)continue;const next=Math.min(Infinity,...starts.filter(a=>a>o.a).map(a=>a-1));let end=o.z||Math.max(o.a,Math.min(next,last));
+for(const o of pick_){if(!o.a)continue;const next=E.has(o)?E.get(o):Infinity;let end=o.z||Math.max(o.a,Math.min(next,last));
 if(sel.length)written.forEach(p=>{if(p>=o.a&&p<=end)want.add(p)});
-const f=o.pdf;if(!f||f.use===0)continue;const doc=await pdfDoc(f),from=f.a||1,to=Math.min(doc.numPages,f.z||doc.numPages),stop=Math.min(o.z||next,o.a+to-from);for(let p=o.a;p<=stop;p++){want.add(p);const cur_=pdfs.get(p);if(!cur_||cur_.a<o.a)pdfs.set(p,o)}}
-const L=[...want].sort((a,b)=>a-b);if(!L.length){say_('බාගන්න දෙයක් නෑ. තෝරපු පාඩම් වල සටහන් හෝ PDF නෑ.');return}if(L.length>150){say_('පිටු '+L.length+' යි. පාඩම් කිහිපයක් තෝරලා කොටස් වලින් බාගන්න.');return}
+const f=o.pdf;if(!f||f.use===0)continue;const doc=await pdfDoc(f),from=f.a||1,to=Math.min(doc.numPages,f.z||doc.numPages),stop=Math.min(next,o.a+to-from);for(let p=o.a;p<=stop;p++){want.add(p);const cur_=pdfs.get(p);if(!cur_||cur_.a<o.a)pdfs.set(p,o)}}
+const L=[...want].filter(p=>!range||p>=range[0]&&p<=range[1]).sort((a,b)=>a-b);if(!L.length){say_('බාගන්න දෙයක් නෑ. තෝරපු පාඩම් වල සටහන් හෝ PDF නෑ.');return}if(L.length>150){say_('පිටු '+L.length+' යි. පාඩම් කිහිපයක් තෝරලා කොටස් වලින් බාගන්න.');return}
 const W=1240,H=Math.round(W/ratio),shots_=[];
-for(const [n,p] of L.entries()){if(gone())return;say_('පිටුව '+(n+1)+' / '+L.length);const c=document.createElement('canvas'),q=document.createElement('canvas');c.width=q.width=W;c.height=q.height=H;const g=c.getContext('2d'),P={bg:c,i:p-1-at},u=unit()*W,F={x:MX*W+12,y:3*u};F.w=W-F.x-20;F.h=maxLine()*u-F.y;drawBg(P);
-const o=pdfs.get(p);if(o){const f=o.pdf,no=(f.a||1)+p-o.a,r=await shoot(f,no,F.w,F.h);if(r){const m=compose(r,(f.ed||{})[no]||f.pre||{},F.w,F.h),y=f.clean&&rows(m.c);if(y)drawBg(P,[F.y+y[0]/m.d-8,F.y+y[1]/m.d+8]);g.save();g.globalCompositeOperation='multiply';g.drawImage(m.c,F.x,F.y,F.w,F.h);g.restore()}}
-(data[book+'|'+(p-1)]||[]).forEach(s=>draw(q.getContext('2d'),s,W));g.globalCompositeOperation='multiply';g.drawImage(q,0,0);g.globalCompositeOperation='source-over';g.fillStyle='#3f2614';g.textAlign='center';g.font="600 24px 'Noto Serif Sinhala',serif";g.fillText(String(p),W/2,H-24);
+for(const [n,p] of L.entries()){if(gone())return;say_('පිටුව '+(n+1)+' / '+L.length);const c=await pageShot(p,pdfs.get(p),W,H,book),g=c.getContext('2d'),u=unit()*W;
 if(!n)g.fillText(bookTitle(book)+(sel.length?' · '+sel.map(o=>o.t).join(', '):''),W/2,u*1.6,W*.8);
 shots_.push(new Uint8Array(await(await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9))).arrayBuffer()))}
 const u_=URL.createObjectURL(jpegPdf(shots_,W,H)),a=document.createElement('a');a.href=u_;a.download=bookTitle(book)+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(u_),60000);say_('බාගත වුනා: පිටු '+L.length)}
+async function pageShot(p,o,W,H,book){const c=document.createElement('canvas'),q=document.createElement('canvas');c.width=q.width=W;c.height=q.height=H;const g=c.getContext('2d'),P={bg:c,i:p-1-at},u=unit()*W,F={x:MX*W+12,y:3*u};F.w=W-F.x-20;F.h=maxLine()*u-F.y;drawBg(P);
+if(o){const f=o.pdf,no=(f.a||1)+p-o.a,r=await shoot(f,no,F.w,F.h);if(r){const m=compose(r,(f.ed||{})[no]||f.pre||{},F.w,F.h),y=f.clean&&rows(m.c);if(y)drawBg(P,[F.y+y[0]/m.d-8,F.y+y[1]/m.d+8]);g.save();g.globalCompositeOperation='multiply';g.drawImage(m.c,F.x,F.y,F.w,F.h);g.restore()}}
+(data[book+'|'+(p-1)]||[]).forEach(s=>draw(q.getContext('2d'),s,W));g.globalCompositeOperation='multiply';g.drawImage(q,0,0);g.globalCompositeOperation='source-over';g.fillStyle='#3f2614';g.textAlign='center';g.font="600 24px 'Noto Serif Sinhala',serif";g.fillText(String(p),W/2,H-24);
+return c}
+async function bigView(p,o){if($('ubig'))return;if(box&&box.isConnected)box.done_();const d=mk(document.body,'div','');d.id='ubig';d.setAttribute('role','dialog');d.setAttribute('aria-label','PDF පිටුව '+p);const shut_=()=>{removeEventListener('keydown',key,true);d.remove()},key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();shut_()}};addEventListener('keydown',key,true);
+const x=mk(d,'button','×',shut_);x.setAttribute('aria-label','වහන්න');x.focus();d.onclick=e=>{if(e.target===d)shut_()};
+try{const W=1800,c=await pageShot(p,o,W,Math.round(W/(size==='A4'?210/297:176/250)),name);d.append(c)}catch(e){shut_()}}
+async function bigButton(P,o){const p=at+P.i+1,f=o.pdf;if(f.use===0)return;try{const doc=await pdfDoc(f),no=(f.a||1)+p-o.a;if(no>Math.min(doc.numPages,f.z||doc.numPages)||at+P.i+1!==p)return}catch(e){return}
+P.d.querySelectorAll('.ubigb').forEach(e=>e.remove());const b=mk(P.d,'button','⛶',()=>bigView(p,o));b.className='ubigb';b.title='PDF පිටුව ලොකු කරලා බලන්න';b.setAttribute('aria-label',b.title);['pointerdown','mousedown','dblclick','contextmenu'].forEach(k=>b.addEventListener(k,e=>e.stopPropagation()))}
 function jpegPdf(imgs,W,H){const parts=[],at_=[];let len=0;const put_=x=>{parts.push(x);len+=x.length},pw=595,ph=Math.round(595*H/W),obj=(n,body,bin)=>{at_[n]=len;put_(n+' 0 obj\n'+body);if(bin){put_('stream\n');put_(bin);put_('\nendstream')}put_('\nendobj\n')};
 put_('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Count '+imgs.length+'/Kids['+imgs.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']>>');
 imgs.forEach((im,i)=>{const n=3+i*3,draw_=`q ${pw} 0 0 ${ph} 0 0 cm /I Do Q`;obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${pw} ${ph}]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);obj(n+1,`<</Length ${draw_.length}>>`,draw_);obj(n+2,`<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${im.length}>>`,im)});
 const x=len,count=at_.length;put_('xref\n0 '+count+'\n0000000000 65535 f \n'+at_.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+count+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF');return new Blob(parts,{type:'application/pdf'})}
 function openLesson(o){openTree();let par_=null;const t=data['#'+name];if(t)walk(t,p=>{if((p.k||[]).includes(o))par_=p});edit(o,par_)}
-function pdfTabs(){pickDraw&&pickDraw();pages.forEach(P=>{P.d.querySelectorAll('.utabs').forEach(e=>e.remove());const here=lessonTags(at+P.i+1);pdfPaint(P,here.filter(o=>o.a&&o.pdf).sort((x,y)=>y.a-x.a)[0]);
+function pdfTabs(){pickDraw&&pickDraw();pages.forEach(P=>{P.d.querySelectorAll('.utabs,.ubigb').forEach(e=>e.remove());const here=lessonTags(at+P.i+1),po=here.filter(o=>o.a&&o.pdf).sort((x,y)=>y.a-x.a)[0];pdfPaint(P,po);if(po)bigButton(P,po);
 if(!here.length)return;const box_=mk(P.d,'div','');box_.className='utabs';tagBoxes(P,here).forEach(({o,t,x,w,size})=>{const b=mk(box_,'button','',()=>openLesson(o));b.title=o.t+' · පාඩම් ව්‍යුහය';b.setAttribute('aria-label',b.title);b.style.left=x+'px';b.style.width=w+'px';
 const c=mk(b,'canvas',''),d=Math.min(3,devicePixelRatio*1.5),g=c.getContext('2d');c.width=w*d;c.height=30*d;g.scale(d,d);inkTag(g,0,w,t,size);['pointerdown','mousedown','dblclick','contextmenu'].forEach(k=>b.addEventListener(k,e=>e.stopPropagation()))})})}
 document.fonts&&document.fonts.addEventListener('loadingdone',()=>window.bookOpen&&pdfTabs());
@@ -833,14 +907,15 @@ $('sheet').insertAdjacentHTML('beforeend','<section id="hlp" class="si" hidden><
 ['ලාංඡනය සහ ප්ලාස්කු','ඔබුවම විස්තර පේනවා.'],
 ['ලියන්න','පොත ඇතුලෙ දකුණු යටින් මෙවලමක් තෝරන්න. ඩිජිටල් පෑනෙන් ලියන්න ඕන තැන double-click කරන්න.'],
 ['පොතේ මෙනුව','පාඩම් ව්‍යුහය, පිටු අංකය, රූල් වර්ගය, Design Book (නම, කවරය, A4/B5) සහ පොත වහන්න.'],
-['Right-click','පිටුවක් උඩ right-click: Edit, Bullets, Link සහ මුලු පිටුවම Edit (එක click එකකින් ලියන්න).'],
+['පාඩම් පිටු','පාඩමක පිටු තව පාඩමක පිටු වලට වැටුනොත් හෝ එකම පිටුවෙන් පටන් ගත්තොත් තහවුරු කරන්න අහනවා. මාතෘකා වල අවසන් පිටුව ඔටෝම ගණන් බලනවා.'],
+['Right-click','Edit Page, Link, Bullets, Copy, Paste, Bold, Highlight. ලියන අතරේ Ctrl+B, Ctrl+H, Ctrl+L. Bullet එක එන්නෙ සිරස් රූලට වමෙන්.'],
 ['Link','වචන select කරලා right-click → Link. Web ලිපිනයක්, පොතක පිටුවක් හෝ “පොතේ තැන පෙන්නන්න” කියලා පේළි තෝරන්න. “← ආපසු” එකෙන් ආපහු එන්න.'],
 ['පාඩමට PDF','පාඩම් ව්‍යුහයේ ✎ ඔබලා පොතේ පටන් ගන්න පිටුව දීලා PDF එක ඇදලා දාන්න. PDF පිටු පොතේ පිටු ඇතුලෙ පේනවා.'],
 ['PDF Edit','PDF කවුලුවේ Edit: මකන්න, තැන සහ size වෙනස් කරන්න, රූල් අහක් කරන්න, Set for all.'],
-['PDF බාගන්න','පොතේ වම් මෙනුවෙන් පාඩම් තෝරලා PDF එකක් බාගන්න. මොකුත් නොතේරුවොත් මුලු පොත.'],
+['PDF බාගන්න','පොතේ වම් මෙනුවෙන් පාඩම් හෝ පිටු පරාසයක් තෝරලා PDF එකක් බාගන්න. මොකුත් නොතේරුවොත් මුලු පොත.'],
 ['වැරැද්දක් වුනොත්','පිටුවෙ උඩ තියෙන undo / redo ඊතල ඔබන්න.'],
 ['Save','සටහන් මේ browser එකේ save වෙනවා. වෙන PC එකකිනුත් ඕන නම් Profile එකෙන් login වෙලා Drive අවසරය දෙන්න.']
-].map(([h,t])=>'<article><h4>'+h+'</h4><p>'+t+'</p></article>').join('')+'<p><small>Version 35 · 2026-12-26</small></p></section>');
+].map(([h,t])=>'<article><h4>'+h+'</h4><p>'+t+'</p></article>').join('')+'<p><small>Version 36 · 2026-12-27</small></p></section>');
 const open_set=window.openSettings;window.openSettings=()=>{open_set();panel()};t.click()}
 const sizes=[...$('usz').querySelectorAll('button')],mark=()=>sizes.forEach(b=>b.setAttribute('aria-pressed',b.textContent===size));
 sizes.forEach(b=>b.onclick=()=>{size=b.textContent;mark();render()});
