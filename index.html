@@ -1017,8 +1017,9 @@ $('sheet').insertAdjacentHTML('beforeend','<section id="hlp" class="si" hidden><
 ['PDF Edit','Add PDF කොටුවේ දකුණු පැත්තේ: මකන්න, තැන සහ size වෙනස් කරන්න, රූල් අහක් කරන්න, Set for all, Save as.'],
 ['PDF බාගන්න','පොතේ වම් මෙනුවෙන් පාඩම් හෝ පිටු පරාසයක් තෝරලා PDF එකක් බාගන්න. මොකුත් නොතේරුවොත් මුලු පොත.'],
 ['වැරැද්දක් වුනොත්','පිටුවෙ උඩ තියෙන undo / redo ඊතල ඔබන්න.'],
+['ව්‍යුහයේ අලුත් දේවල්','Undo / redo: Add PDF එකට දකුණින් තියෙන ඊතල, නැත්නම් Ctrl+Z / Ctrl+Y. පාඩමක පිටු අතරට අවසන් පිටුවක් එක්ක තව පාඩමක් දුන්නොත් කලින් පාඩම දෙකට බෙදෙනවා. ඒ පිටුවල කලින් පාඩමේ අනු පාඩමක් හෝ මාතෘකාවක් පටන් ගන්නවා නම් දාන්න බෑ.'],
 ['Save','සටහන් මේ browser එකේ save වෙනවා. වෙන PC එකකිනුත් ඕන නම් Profile එකෙන් login වෙලා Drive අවසරය දෙන්න.']
-].map(([h,t])=>'<article><h4>'+h+'</h4><p>'+t+'</p></article>').join('')+'<p><small>Version 36 · 2026-12-27</small></p></section>');
+].map(([h,t])=>'<article><h4>'+h+'</h4><p>'+t+'</p></article>').join('')+'<p><small>Version 39 · 2027-01-01</small></p></section>');
 const open_set=window.openSettings;window.openSettings=()=>{open_set();panel()};t.click()}
 const sizes=[...$('usz').querySelectorAll('button')],mark=()=>sizes.forEach(b=>b.setAttribute('aria-pressed',b.textContent===size));
 sizes.forEach(b=>b.onclick=()=>{size=b.textContent;mark();render()});
@@ -1027,6 +1028,45 @@ window.designBook=k=>{if(document.activeElement.id==='ty')document.activeElement
 $('set').addEventListener('close',()=>{$('set').classList.remove('design');head_&&(head_.textContent='සැකසුම්');if(window.bookOpen)$('bn').textContent=bookTitle(name)});
 });
 shelf();document.fonts.ready.then(shelf);
+// ── Backup බාගැනීම / ආපහු ගැනීම (restore: දැනට තියෙන ඒවා තියාගෙන, නැති ඒවා විතරක් එකතු කරයි)
+addEventListener('DOMContentLoaded',()=>{
+const sec=document.getElementById('usb');if(!sec)return;
+document.head.insertAdjacentHTML('beforeend','<style>#set.design #bak{display:none}#bak{margin-top:22px}#bak p{margin:0 0 8px}#bak button{margin-right:10px}#bak button:disabled{opacity:.4}</style>');
+sec.insertAdjacentHTML('beforeend','<div id="bak"><h3>Backup</h3><p><small>සටහන්, ව්‍යුහය, links, PDF සහ settings එක file එකකට බාගන්න. ආපහු ගද්දි දැනට තියෙන දේවල් මැකෙන්නෙ නෑ, නැති දේවල් විතරක් එකතු වෙනවා.</small></p><button id="bkd">Backup බාගන්න</button><button id="bkr">Backup එකකින් ගන්න</button><input id="bkf" type="file" accept=".json,application/json" hidden><p><small id="bkm" role="status"></small></p></div>');
+const $b=id=>document.getElementById(id),msg=t=>$b('bkm').textContent=t,lock=v=>$b('bkd').disabled=$b('bkr').disabled=v;
+const MINE=k=>/^(potbullets|pothl|potsound)$|^pot(name|photo):/.test(k);
+const tree=(n,fn)=>{fn(n);(n.k||[]).forEach(c=>tree(c,fn))};
+const pdfs=d=>{const m=new Map();for(const k in d){if(k[0]==='#'&&d[k])tree(d[k],n=>{if(n.pdf)m.set(n.pdf.id,n.pdf)});else if(k.startsWith('!pdf|'))d[k].forEach(e=>m.set(e.pdf.id,e.pdf))}return m};
+const read64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+$b('bkd').onclick=async()=>{lock(true);msg('Backup එක හදනවා…');
+try{const set={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(MINE(k))set[k]=localStorage.getItem(k)}
+// ලොකු PDF නිසා එක string එකක් නොවී කොටස් වලින් හදයි
+const parts=['{"app":"pothkamare","v":1,"date":'+JSON.stringify(new Date().toISOString())+',"data":'+JSON.stringify(data)+',"set":'+JSON.stringify(set)+',"files":{'];let n=0,miss=0;
+for(const id of pdfs(data).keys()){const b=await idb('readonly',x=>x.get(id));if(!b){miss++;continue}parts.push((n++?',':'')+JSON.stringify(id)+':"',await read64(b),'"')}
+parts.push('}}');const u=URL.createObjectURL(new Blob(parts,{type:'application/json'})),a=document.createElement('a'),d=new Date(),p=x=>String(x).padStart(2,'0');
+a.href=u;a.download='pothkamare-backup-'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);
+msg('Backup එක බාගත්තා ✓ (PDF '+n+')'+(miss?' · PDF '+miss+' ක් මේ browser එකේ නැති නිසා ඇතුලත් වුනේ නෑ. ඒවා එක පාරක් අරලා ආයෙ බාගන්න.':''))}
+catch(e){msg('Backup එක හදන්න බැරි වුනා.')}finally{lock(false)}};
+// ව්‍යුහය: නමින් සසඳා නැති පාඩම් / මාතෘකා විතරක් එකතු කරයි
+const addTree=(cur,inc)=>{const used=new Set();let n=0;cur.k=cur.k||[];(inc.k||[]).forEach(c=>{const m=cur.k.find(x=>x.t===c.t&&!used.has(x));if(m){used.add(m);if(!m.pdf&&c.pdf){m.pdf=c.pdf;n++}n+=addTree(m,c)}else{cur.k.push(c);used.add(c);n++}});return n};
+const combine=inc=>{const out=JSON.parse(JSON.stringify(data));let n=0;
+for(const k of Object.keys(inc)){if(k==='__proto__')continue;const v=inc[k],c=out[k];
+if(c===undefined||Array.isArray(c)&&!c.length){if(Array.isArray(v)&&!v.length)continue;out[k]=v;n++}
+else if(k[0]==='#')n+=addTree(c,v);
+else if(k.startsWith('!pdf|'))v.forEach(e=>{if(!c.some(x=>x.pdf.id===e.pdf.id)){c.push(e);n++}})}
+return{out,n}};
+$b('bkr').onclick=()=>$b('bkf').click();
+$b('bkf').onchange=async()=>{const f=$b('bkf').files[0];$b('bkf').value='';if(!f)return;lock(true);msg('Backup එක කියවනවා…');
+try{let j;try{j=JSON.parse(await f.text())}catch(e){}
+if(!j||j.app!=='pothkamare'||!j.data||typeof j.data!=='object')return msg('මේක මේ website එකේ backup file එකක් නෙවෙයි. මොකුත් වෙනස් වුනේ නෑ.');
+const {out,n}=combine(j.data);
+let files=0;for(const id of pdfs(out).keys()){const s=j.files&&j.files[id];if(!s||await idb('readonly',x=>x.get(id)))continue;const bin=atob(s),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);const blob=new Blob([a],{type:'application/pdf'});await idb('readwrite',x=>x.put(blob,id));files++}
+localStorage.setItem('potkamare',JSON.stringify(out)); // ඉඩ මදි නම් මෙතනදි නවතී, දැනට තියෙන ඒවාට හානියක් නෑ
+window.setNotes(out);for(const k in j.set||{})if(MINE(k)&&localStorage.getItem(k)===null)localStorage.setItem(k,j.set[k]);
+if(typeof panel==='function')panel();
+msg(n||files?'Backup එකෙන් එකතු කලා ✓ (දේවල් '+n+', PDF '+files+'). සම්පූර්ණයෙන් පේන්න page එක refresh කරන්න.':'Backup එකේ අලුතින් එකතු කරන්න දෙයක් නෑ.')}
+catch(e){msg('ආපහු ගන්න බැරි වුනා. Browser එකේ ඉඩ මදි වෙන්න පුලුවන්.')}finally{lock(false)}};
+});
 })();
 </script>
 <button id="snd" style="position:fixed;left:14px;bottom:14px;z-index:26"></button>
@@ -1160,6 +1200,18 @@ const t=new Date(user.metadata.lastSignInTime);$('ld').textContent='login date: 
 $('nm').onchange=()=>{if(!user)return;const v=$('nm').value.trim();try{v?localStorage.setItem(key(),v):localStorage.removeItem(key())}catch(e){}card()};
 $('nm').onkeydown=e=>{if(e.key==='Enter')$('nm').blur()};
 const show=()=>{if(!user)token=null;$('dr').textContent=token?'Drive auto-save: ක්‍රියාත්මකයි ✓':'Drive අවසරය දෙන්න';card();$('in').textContent=user?'Logout ('+mask(user.email)+')':'Google එකෙන් login වෙන්න';$('in').disabled=$('dr').disabled=!auth};
+// ── Monthly users: browser එකක් මාසෙකට එක පාරක් ගණන් වේ; ගණන හැමෝටම පේනවා (login ඕන නෑ)
+addEventListener('DOMContentLoaded',async()=>{
+const at=$('e2');if(!at||!CONFIG)return;
+document.head.insertAdjacentHTML('beforeend','<style>#set.design #mu{display:none}#mu{display:flex;justify-content:space-between;align-items:center;margin:10px 0 16px;padding:8px 14px;border:2px solid #7a4f1f;border-radius:4px;background:#e3ca96;font-weight:700}</style>');
+at.insertAdjacentHTML('afterend','<div id="mu"><span>Monthly users</span><span id="mun">—</span></div>');
+try{const [app,db]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-firestore-lite.js')]);
+const month=new Date(Date.now()+19800000).toISOString().slice(0,7), // ලංකාවේ වේලාවෙන් මාසය
+ref=db.doc(db.getFirestore(app.getApps()[0]||app.initializeApp(CONFIG)),'visits',month);
+let seen;try{seen=localStorage.getItem('potvisit')}catch(e){return}
+if(seen!==month&&location.hostname==='unyzero.github.io'){try{await db.setDoc(ref,{n:db.increment(1)},{merge:true});localStorage.setItem('potvisit',month)}catch(e){}}
+const s=await db.getDoc(ref);$('mun').textContent=(s.exists()?s.data().n:0).toLocaleString('en-US')}catch(e){}
+});
 if(!CONFIG){$('in').disabled=$('dr').disabled=true;say('Login තාම සම්බන්ධ කරලා නෑ.');return}
 show();
 Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js')]).then(([app,m])=>{A=m;auth=m.getAuth(app.initializeApp(CONFIG));m.onAuthStateChanged(auth,u=>{user=u;show();if(u&&!token&&ls('potbase:'+u.uid))note('Drive auto-save නැවතිලා. සැකසුම් → Profile වලින් ආයෙ අවසර දෙන්න.')})}).catch(()=>say('Login කොටස load වුනේ නෑ. Internet එක බලලා page එක refresh කරන්න.','e1',true));
